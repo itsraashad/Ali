@@ -37,7 +37,14 @@ const navLinks = [
 const stats = [
   { value: 4, suffix: "+", label: "Years of experience" },
   { value: 6, suffix: "", label: "Major projects delivered" },
-  { value: 2, suffix: "", label: "Authority certifications — DM/DEWA · SIRA" },
+  { value: 2, suffix: "", label: "Authority certifications", showCertificates: true },
+];
+
+// Certificates open in a new tab. Put the PDF files in: public/certificates/
+// To add SIRA later: put the PDF there and change file: null to "/certificates/sira-certificate.pdf"
+const certificates = [
+  { name: "DM/DEWA", file: "/certificates/dm-dewa-certificate.pdf" },
+  { name: "SIRA", file: null },
 ];
 
 const aboutParagraphs = [
@@ -592,7 +599,33 @@ export default function ModernCVWebsite() {
                   <CountUp to={s.value} />
                   <span className="text-cyan-400">{s.suffix}</span>
                 </p>
-                <p className={`mt-2 text-sm ${t.text60}`}>{s.label}</p>
+                <p className={`mt-2 text-sm ${t.text60}`}>
+                  {s.label}
+                  {s.showCertificates && (
+                    <>
+                      {" — "}
+                      {certificates.map((c, ci) => (
+                        <span key={c.name}>
+                          {ci > 0 && " · "}
+                          {c.file ? (
+                            <a
+                              href={c.file}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title={`View ${c.name} certificate`}
+                              className={`inline-flex items-center gap-1 font-medium underline underline-offset-4 decoration-current/40 hover:decoration-current transition ${t.accent}`}
+                            >
+                              {c.name}
+                              <Icon name="arrow" className="w-3 h-3" />
+                            </a>
+                          ) : (
+                            c.name
+                          )}
+                        </span>
+                      ))}
+                    </>
+                  )}
+                </p>
               </motion.div>
             ))}
           </motion.div>
