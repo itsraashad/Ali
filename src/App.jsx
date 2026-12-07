@@ -224,7 +224,7 @@ const T = {
       cv: "تحميل السيرة الذاتية",
       contact: "تواصل معي",
       photoName: "علي محمد رشاد",
-      photoRole: "مهندس كهرباء و ELV",
+      photoRole: "مهندس كهرباء وأنظمة التيار الخفيف",
       scroll: "مرّر",
     },
     stats: [
@@ -239,7 +239,7 @@ const T = {
     viewCertificate: "عرض الشهادة",
     about: {
       label: "نبذة",
-      title: "مهندس كهرباء و ELV يقوده الإتقان والابتكار.",
+      title: "مهندس كهرباء وأنظمة التيار الخفيف يقوده الإتقان والابتكار.",
       paragraphs: [
         "مهندس كهرباء معتمد من بلدية دبي وهيئة كهرباء ومياه دبي (DM/DEWA)، ومهندس أنظمة أمنية معتمد من SIRA، شغوف بتقديم حلول كهربائية وأنظمة تيار منخفض مبتكرة وجاهزة للمستقبل في مشاريع الإنشاءات والبنية التحتية المعقدة.",
         "بخبرة عملية واسعة تشمل الأعمال تحت الأرض والتركيب والاختبار والتشغيل والتسليم النهائي للمشاريع، أتخصص في الدمج المتكامل لأنظمة الكهرباء والتيار المنخفض المتقدمة، بما في ذلك توزيع الطاقة والإنارة وكاميرات المراقبة والتحكم في الدخول وأنظمة الإنتركم والكابلات الهيكلية وأنظمة الموسيقى الخلفية (BGM) وحلول الشبكات للمؤسسات.",
@@ -252,7 +252,7 @@ const T = {
       title: "المسيرة المهنية",
       items: [
         {
-          role: "مهندس كهرباء و ELV",
+          role: "مهندس كهرباء وأنظمة التيار الخفيف",
           company: "Dove Contracting LLC",
           year: "2023 — حتى الآن",
           current: true,
@@ -336,7 +336,7 @@ const T = {
       },
     },
     footer: {
-      role: "مهندس كهرباء و ELV · دبي، الإمارات",
+      role: "مهندس كهرباء وأنظمة التيار الخفيف · دبي، الإمارات",
       email: "البريد",
       linkedin: "لينكدإن",
       call: "اتصال",
@@ -364,9 +364,11 @@ const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } };
 function fontsFor(lang) {
   if (lang === "ar") {
     const arabic = { fontFamily: "'IBM Plex Sans Arabic', Tahoma, sans-serif" };
-    return { display: arabic, mono: arabic, body: arabic, isAr: true };
+    return { display: arabic, mono: arabic, body: arabic, name: { ...arabic, fontWeight: 700 }, isAr: true };
   }
   return {
+    // Font for your name (photo card + footer)
+    name: { fontFamily: "'Sora', 'Space Grotesk', system-ui, sans-serif", fontWeight: 600, letterSpacing: "-0.02em" },
     display: { fontFamily: "'Space Grotesk', Inter, system-ui, sans-serif" },
     mono: { fontFamily: "'JetBrains Mono', ui-monospace, monospace" },
     body: { fontFamily: "Inter, system-ui, sans-serif" },
@@ -1115,10 +1117,10 @@ export default function ModernCVWebsite() {
                       REC · CAM 01
                     </div>
                     <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/90 via-black/40 to-transparent text-white">
-                      <p style={f.display} className="text-xl font-semibold">
+                      <p style={f.name} className="text-2xl">
                         {c.hero.photoName}
                       </p>
-                      <p className="text-sm text-white/70">{c.hero.photoRole}</p>
+                      <p className={`mt-1 text-xs text-cyan-300/90 ${f.isAr ? "text-sm" : "uppercase tracking-[0.18em]"}`}>{c.hero.photoRole}</p>
                     </div>
                   </div>
                   {[
@@ -1442,11 +1444,10 @@ export default function ModernCVWebsite() {
           <footer className={`border-t py-10 ${t.border}`}>
             <div className="max-w-7xl mx-auto px-6 md:px-20 flex flex-col md:flex-row justify-between items-center gap-6">
               <div className="text-center md:text-start">
-                <p style={f.display} className="font-semibold text-lg">
+                <p style={f.name} className="text-xl">
                   {c.footer.name}
-                  <span className="text-cyan-400">.</span>
                 </p>
-                <p className={`text-sm ${t.text50}`}>{c.footer.role}</p>
+                <p className={`mt-1 text-sm ${t.text50}`}>{c.footer.role}</p>
               </div>
 
               <div className={`flex items-center gap-6 text-sm ${t.text70}`}>
