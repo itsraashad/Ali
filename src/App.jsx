@@ -18,6 +18,7 @@ import terrazzoImg from "./assets/Terrazzo-Residences-by-Taraf.jpg";
 import westwoodMainImg from "./assets/westwood.png";
 import westwoodGrandeImg from "./assets/westwood-grande-by-imtiaz_mX7N7_xl.jpg";
 import myCV from "./assets/Ali_Mohamed_Rashad_Resume.pdf";
+import dmDewaCertificate from "./assets/dm-dewa-certificate.pdf";
 import profilePic from "./assets/Rashad_Photo.JPG";
 
 /* ------------------------------------------------------------------ */
@@ -40,10 +41,12 @@ const stats = [
   { value: 2, suffix: "", label: "Authority certifications", showCertificates: true },
 ];
 
-// Certificates open in a new tab. Put the PDF files in: public/certificates/
-// To add SIRA later: put the PDF there and change file: null to "/certificates/sira-certificate.pdf"
+// Certificates open in a new tab. The PDF files are in src/assets/
+// To add SIRA later: put sira-certificate.pdf in src/assets, add
+//   import siraCertificate from "./assets/sira-certificate.pdf";
+// at the top, and change file: null to file: siraCertificate
 const certificates = [
-  { name: "DM/DEWA", file: "/certificates/dm-dewa-certificate.pdf" },
+  { name: "DM/DEWA", file: dmDewaCertificate },
   { name: "SIRA", file: null },
 ];
 
