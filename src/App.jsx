@@ -329,7 +329,7 @@ export default function ModernCVWebsite() {
             }`}
           >
             <a href="#home" style={DISPLAY} className="font-semibold text-lg tracking-tight">
-              Ali Rashad<span className="text-cyan-400">.</span>
+              Ali's Portfolio
             </a>
 
             <div className="hidden md:flex items-center gap-8 text-sm">
@@ -446,7 +446,7 @@ export default function ModernCVWebsite() {
                 className="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight leading-[1.05] mb-6"
               >
                 Hi, I'm{" "}
-                <span className={`bg-gradient-to-r ${t.gradient} bg-clip-text text-transparent`}>Ali Rashad</span>
+                <span className={`bg-gradient-to-r ${t.gradient} bg-clip-text text-transparent`}>Ali</span>
               </motion.h1>
 
               <motion.p variants={fadeUp} style={MONO} className={`text-sm md:text-base mb-6 min-h-[1.5rem] ${t.accent}`}>
