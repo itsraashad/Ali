@@ -208,7 +208,7 @@ const T = {
   ar: {
     dir: "rtl",
     switchTo: "EN",
-    logo: "معرض أعمال علي",
+    logo: "ملف علي المهني",
     nav: { home: "الرئيسية", about: "نبذة", experience: "الخبرات", skills: "المهارات", projects: "المشاريع", contact: "تواصل" },
     hero: {
       based: "مقيم في دبي، الإمارات",
