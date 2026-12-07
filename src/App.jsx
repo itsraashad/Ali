@@ -31,9 +31,10 @@ const WHATSAPP = "https://wa.me/971509438917";
 const LINKEDIN = "https://www.linkedin.com/in/itsraashad";
 
 // CONTACT FORM
-// 1. Go to https://web3forms.com, enter itsraashad@gmail.com and get your free Access Key.
-// 2. Paste it between the quotes below.
-// Until you add it, the form opens the visitor's email app with the message ready to send.
+// Messages are sent to EMAIL (above) by FormSubmit — free, no account needed.
+// IMPORTANT: the first time someone sends a message, FormSubmit emails you an "Activate Form" link.
+// Click it once, and from then on every message arrives in your inbox.
+// (Optional) If you prefer Web3Forms, paste your Access Key here and it will be used instead.
 const WEB3FORMS_KEY = "";
 
 // CERTIFICATES (PDF files in src/assets)
@@ -106,6 +107,45 @@ const T = {
         "Driven by precision, performance, and technical excellence, I am recognized for leading multidisciplinary teams, optimizing system performance, and delivering high-quality engineering solutions that combine reliability, efficiency, and modern technology standards.",
       ],
       highlights: ["Leadership", "Testing & Commissioning", "Project Management", "Creative Strategy"],
+    },
+    services: {
+      label: "Services",
+      title: "What I do",
+      intro: "End-to-end delivery of electrical and low-current systems — from first drawing to final handover.",
+      items: [
+        { icon: "bolt", title: "Electrical Installations", text: "Power distribution, lighting and LV systems installed and tested to DEWA standards." },
+        { icon: "camera", title: "CCTV & Surveillance", text: "IP camera systems, recording and full site coverage for residential and commercial buildings." },
+        { icon: "lock", title: "Access Control & Intercom", text: "Door access, readers, locks and video intercom integrated into one security system." },
+        { icon: "network", title: "Structured Cabling & Networks", text: "Copper and fiber cabling, racks and network infrastructure built for reliability." },
+        { icon: "gauge", title: "Testing & Commissioning", text: "System testing, commissioning and documentation for authority approval and handover." },
+        { icon: "users", title: "Project Coordination", text: "MEP coordination, site supervision and subcontractor management from start to finish." },
+      ],
+    },
+    certs: {
+      label: "Certifications",
+      title: "Licensed & certified",
+      intro: "Authority approvals that allow me to design, supervise and sign off electrical and security works in Dubai.",
+      verified: "Authority certified",
+      view: "View certificate",
+      onRequest: "Available on request",
+      items: [
+        {
+          key: "dmDewa",
+          name: "DM/DEWA",
+          title: "Engineering Practice Certificate",
+          detail: "Electrical Fitting Contracting",
+          issuer: "Dubai Municipality · Building Permits Department",
+          year: "2025",
+        },
+        {
+          key: "sira",
+          name: "SIRA",
+          title: "Security Systems Engineer",
+          detail: "Security systems design & installation",
+          issuer: "Security Industry Regulatory Agency · Dubai",
+          year: "",
+        },
+      ],
     },
     experience: {
       label: "Experience",
@@ -246,6 +286,45 @@ const T = {
         "مدفوعاً بالدقة والأداء والتميّز التقني، أُعرف بقيادة الفرق متعددة التخصصات، وتحسين أداء الأنظمة، وتقديم حلول هندسية عالية الجودة تجمع بين الموثوقية والكفاءة ومعايير التكنولوجيا الحديثة.",
       ],
       highlights: ["القيادة", "الاختبار والتشغيل", "إدارة المشاريع", "التفكير الإبداعي"],
+    },
+    services: {
+      label: "الخدمات",
+      title: "ماذا أقدّم",
+      intro: "تنفيذ متكامل لأنظمة الكهرباء والتيار الخفيف — من أول مخطط حتى التسليم النهائي.",
+      items: [
+        { icon: "bolt", title: "التمديدات الكهربائية", text: "توزيع الطاقة والإنارة وأنظمة الجهد المنخفض، مركّبة ومختبرة وفق معايير هيئة كهرباء ومياه دبي." },
+        { icon: "camera", title: "كاميرات المراقبة", text: "أنظمة كاميرات IP والتسجيل وتغطية كاملة للمباني السكنية والتجارية." },
+        { icon: "lock", title: "التحكم في الدخول والإنتركم", text: "أنظمة دخول الأبواب والقارئات والأقفال والإنتركم المرئي ضمن نظام أمني واحد متكامل." },
+        { icon: "network", title: "الكابلات الهيكلية والشبكات", text: "كابلات نحاسية وألياف ضوئية وخزائن شبكات وبنية تحتية موثوقة." },
+        { icon: "gauge", title: "الاختبار والتشغيل", text: "اختبار الأنظمة وتشغيلها وإعداد المستندات لاعتماد الجهات الرسمية والتسليم." },
+        { icon: "users", title: "تنسيق المشاريع", text: "تنسيق أعمال MEP والإشراف على الموقع وإدارة المقاولين من البداية حتى النهاية." },
+      ],
+    },
+    certs: {
+      label: "الشهادات",
+      title: "مرخّص ومعتمد",
+      intro: "اعتمادات رسمية تؤهلني لتصميم أعمال الكهرباء والأنظمة الأمنية والإشراف عليها واعتمادها في دبي.",
+      verified: "معتمد رسمياً",
+      view: "عرض الشهادة",
+      onRequest: "متاحة عند الطلب",
+      items: [
+        {
+          key: "dmDewa",
+          name: "DM/DEWA",
+          title: "شهادة سجل مزاولة المهن الهندسية",
+          detail: "أعمال التمديدات الكهربائية",
+          issuer: "بلدية دبي · إدارة ترخيص البناء",
+          year: "2025",
+        },
+        {
+          key: "sira",
+          name: "SIRA",
+          title: "مهندس أنظمة أمنية",
+          detail: "تصميم وتركيب الأنظمة الأمنية",
+          issuer: "مؤسسة تنظيم الصناعة الأمنية · دبي",
+          year: "",
+        },
+      ],
     },
     experience: {
       label: "الخبرات",
@@ -453,6 +532,44 @@ const iconPaths = {
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
   check: <path d="M20 6 9 17l-5-5" />,
+  camera: (
+    <>
+      <path d="m22 8-6 4 6 4V8z" />
+      <rect x="2" y="6" width="14" height="12" rx="2" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="4" y="11" width="16" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </>
+  ),
+  gauge: (
+    <>
+      <path d="M12 14l4-4" />
+      <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+    </>
+  ),
+  users: (
+    <>
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+    </>
+  ),
+  badge: (
+    <>
+      <circle cx="12" cy="9" r="6" />
+      <path d="m9 9 2 2 4-4" />
+      <path d="M8.2 14 7 22l5-3 5 3-1.2-8" />
+    </>
+  ),
+  file: (
+    <>
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <path d="M14 2v6h6" />
+    </>
+  ),
   send: <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" />,
 };
 
@@ -698,21 +815,21 @@ function ContactForm({ c, t, f }) {
     const email = data.get("email");
     const message = data.get("message");
 
-    if (!WEB3FORMS_KEY) {
-      const body = `${message}\n\n— ${name} (${email})`;
-      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`;
-      return;
-    }
-
     setStatus("sending");
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: form.subject, from_name: name, name, email, message }),
-      });
+      const res = WEB3FORMS_KEY
+        ? await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: form.subject, from_name: name, name, email, message }),
+          })
+        : await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ name, email, message, _subject: form.subject, _replyto: email, _template: "table", _captcha: "false" }),
+          });
       const json = await res.json();
-      if (json.success) {
+      if (String(json.success) === "true") {
         setStatus("success");
         e.target.reset();
       } else {
@@ -920,7 +1037,7 @@ export default function ModernCVWebsite() {
 
   // Section numbers (Education only counts when it has items)
   const showEducation = c.education.items.length > 0;
-  const order = ["about", "experience", ...(showEducation ? ["education"] : []), "skills", "projects", "expertise", "contact"];
+  const order = ["about", "services", "experience", "certifications", ...(showEducation ? ["education"] : []), "skills", "projects", "expertise", "contact"];
   const num = (key) => String(order.indexOf(key) + 1).padStart(2, "0");
 
   const heroVisible = loading ? "hidden" : "show";
@@ -1231,11 +1348,111 @@ export default function ModernCVWebsite() {
             </div>
           </section>
 
+          {/* ============================ SERVICES ========================== */}
+          <section id="services" className={`scroll-mt-20 px-6 md:px-20 py-28 border-b ${t.border}`}>
+            <div className="max-w-7xl mx-auto">
+              <SectionTitle index={num("services")} label={c.services.label} title={c.services.title} intro={c.services.intro} t={t} f={f} />
+              <motion.div
+                variants={stagger}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.1 }}
+                className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+              >
+                {c.services.items.map((item, i) => (
+                  <motion.div
+                    key={item.title}
+                    variants={fadeUp}
+                    whileHover={{ y: -6 }}
+                    onMouseMove={trackSpotlight}
+                    className={`group relative overflow-hidden p-8 rounded-3xl border transition-colors duration-500 hover:border-cyan-400/50 ${t.card}`}
+                  >
+                    <Spotlight />
+                    <div className="relative flex items-start justify-between mb-8">
+                      <span className="w-14 h-14 grid place-items-center rounded-2xl bg-gradient-to-br from-cyan-400/20 to-blue-600/10 text-cyan-400 ring-1 ring-cyan-400/20 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3">
+                        <Icon name={item.icon} className="w-6 h-6" />
+                      </span>
+                      <span style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }} className={`text-xs ${t.text40}`}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <h3 style={f.display} className="relative text-xl font-semibold mb-3">
+                      {item.title}
+                    </h3>
+                    <p className={`relative leading-relaxed ${t.text60}`}>{item.text}</p>
+                    <span className="absolute bottom-0 start-0 h-[2px] w-0 bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-700 group-hover:w-full" />
+                  </motion.div>
+                ))}
+              </motion.div>
+            </div>
+          </section>
+
           {/* =========================== EXPERIENCE ========================= */}
           <section id="experience" className={`scroll-mt-20 px-6 md:px-20 py-28 border-b ${t.border}`}>
             <div className="max-w-5xl mx-auto">
               <SectionTitle index={num("experience")} label={c.experience.label} title={c.experience.title} t={t} f={f} />
               <Timeline items={c.experience.items} t={t} f={f} />
+            </div>
+          </section>
+
+          {/* ========================= CERTIFICATIONS ======================= */}
+          <section id="certifications" className={`scroll-mt-20 px-6 md:px-20 py-28 border-b ${t.border}`}>
+            <div className="max-w-6xl mx-auto">
+              <SectionTitle index={num("certifications")} label={c.certs.label} title={c.certs.title} intro={c.certs.intro} t={t} f={f} />
+              <div className="grid md:grid-cols-2 gap-6">
+                {c.certs.items.map((cert, i) => {
+                  const file = certificateFiles[cert.key];
+                  return (
+                    <Reveal key={cert.key} delay={i * 0.12}>
+                      <div
+                        onMouseMove={trackSpotlight}
+                        className={`group relative overflow-hidden h-full p-8 md:p-10 rounded-[32px] border transition-colors duration-500 hover:border-cyan-400/50 ${t.card}`}
+                      >
+                        <Spotlight />
+                        <div className="absolute -top-20 -end-20 w-56 h-56 rounded-full bg-cyan-400/10 blur-3xl pointer-events-none" />
+
+                        <div className="relative flex items-center justify-between mb-10">
+                          <span className="w-16 h-16 grid place-items-center rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 text-[#05070a] shadow-[0_10px_40px_-10px_rgba(34,211,238,0.6)]">
+                            <Icon name="badge" className="w-8 h-8" />
+                          </span>
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-400/10 text-emerald-400 ring-1 ring-emerald-400/20">
+                            <Icon name="check" className="w-3.5 h-3.5" />
+                            {c.certs.verified}
+                          </span>
+                        </div>
+
+                        <p style={f.display} className="relative text-4xl md:text-5xl font-semibold tracking-tight mb-3" dir="ltr">
+                          <span className={`bg-gradient-to-r ${t.gradient} bg-clip-text text-transparent`}>{cert.name}</span>
+                        </p>
+                        <h3 style={f.display} className="relative text-xl font-semibold">
+                          {cert.title}
+                        </h3>
+                        <p className={`relative mt-1 ${t.text60}`}>{cert.detail}</p>
+
+                        <div className={`relative mt-8 pt-6 border-t flex flex-wrap items-center justify-between gap-4 ${t.border}`}>
+                          <div>
+                            <p className={`text-sm ${t.text70}`}>{cert.issuer}</p>
+                            {cert.year && <p className={`text-xs mt-1 ${t.text50}`}>{cert.year}</p>}
+                          </div>
+                          {file ? (
+                            <a
+                              href={file}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`group/btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${t.primaryBtn}`}
+                            >
+                              <Icon name="file" className="w-4 h-4" />
+                              {c.certs.view}
+                            </a>
+                          ) : (
+                            <span className={`text-sm px-5 py-2.5 rounded-full border ${t.pill}`}>{c.certs.onRequest}</span>
+                          )}
+                        </div>
+                      </div>
+                    </Reveal>
+                  );
+                })}
+              </div>
             </div>
           </section>
 
