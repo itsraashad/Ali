@@ -21,110 +21,336 @@ import myCV from "./assets/Ali_Mohamed_Rashad_Resume.pdf";
 import dmDewaCertificate from "./assets/dm-dewa-certificate.pdf";
 import profilePic from "./assets/Rashad_Photo.JPG";
 
-/* ------------------------------------------------------------------ */
-/*  Content — edit text here                                          */
-/* ------------------------------------------------------------------ */
-
-const navLinks = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "contact", label: "Contact" },
-];
-
-// Check these numbers and change them if needed
-const stats = [
-  { value: 4, suffix: "+", label: "Years of experience" },
-  { value: 6, suffix: "", label: "Major projects delivered" },
-  { value: 2, suffix: "", label: "Authority certifications", showCertificates: true },
-];
-
-// Certificates open in a new tab. The PDF files are in src/assets/
-// To add SIRA later: put sira-certificate.pdf in src/assets, add
-//   import siraCertificate from "./assets/sira-certificate.pdf";
-// at the top, and change file: null to file: siraCertificate
-const certificates = [
-  { name: "DM/DEWA", file: dmDewaCertificate },
-  { name: "SIRA", file: null },
-];
-
-const aboutParagraphs = [
-  "DM/DEWA-certified Electrical Engineer and SIRA-certified Security Systems Engineer passionate about delivering innovative, future-ready electrical and ELV solutions across complex construction and infrastructure projects.",
-  "With extensive hands-on experience spanning underground works, installation, testing, commissioning, and final project handover, I specialize in the seamless integration of advanced electrical and low-current systems including power distribution, lighting, CCTV, access control, intercom systems, structured cabling, BGM, and enterprise networking solutions.",
-  "Driven by precision, performance, and technical excellence, I am recognized for leading multidisciplinary teams, optimizing system performance, and delivering high-quality engineering solutions that combine reliability, efficiency, and modern technology standards.",
-];
-
-const highlights = [
-  "Leadership",
-  "Testing & Commissioning",
-  "Project Management",
-  "Creative Strategy",
-];
-
-const skillGroups = [
-  {
-    title: "Electrical Systems",
-    icon: "bolt",
-    items: ["Power Distribution", "Lighting Systems", "DEWA Compliance", "Underground Works"],
-  },
-  {
-    title: "ELV & Security",
-    icon: "shield",
-    items: ["CCTV Systems", "Access Control", "Intercom Systems", "BGM"],
-  },
-  {
-    title: "Networks & Cabling",
-    icon: "network",
-    items: ["Structured Cabling", "Enterprise Networking", "System Integration"],
-  },
-  {
-    title: "Design & Delivery",
-    icon: "pen",
-    items: ["AutoCAD", "Testing & Commissioning", "Project Management", "Team Leadership"],
-  },
-];
-
-const experiences = [
-  {
-    role: "Electrical & ELV Engineer",
-    company: "Dove Contracting LLC",
-    year: "2023 — Present",
-    current: true,
-    description:
-      "Leading electrical and ELV system implementation across high-end residential and infrastructure projects, including CCTV, access control, structured cabling, lighting, and power systems while ensuring compliance with DEWA and industry standards.",
-  },
-  {
-    role: "Electrical Engineer Intern",
-    company: "Noor Al Baheya Electromechanical Works",
-    year: "2022 — 2023",
-    description:
-      "Worked on electrical and low-current systems design, installation, testing, and coordination across multidisciplinary MEP projects including firefighting, HVAC, and plumbing integration.",
-  },
-];
-
-const projects = [
-  { title: "Ellington Beach House", category: "Electrical & ELV Systems", image: ellingtonImg },
-  { title: "Pearl House III By Imtiaz", category: "Electrical & ELV Systems", image: pearlImg },
-  { title: "Terrazzo Residences", category: "Electrical & ELV Systems", image: terrazzoImg },
-  { title: "Westwood Grande I", category: "CCTV & Access Control", image: westwoodMainImg },
-  { title: "Westwood Grande II", category: "CCTV & Access Control", image: westwoodGrandeImg },
-  { title: "Westwood By Imtiaz", category: "Smart Security Systems", image: westwoodImg },
-];
+/* ================================================================== */
+/*  SETTINGS                                                          */
+/* ================================================================== */
 
 const EMAIL = "itsraashad@gmail.com";
 const PHONE = "+971509438917";
 const WHATSAPP = "https://wa.me/971509438917";
 const LINKEDIN = "https://www.linkedin.com/in/itsraashad";
 
-/* ------------------------------------------------------------------ */
-/*  Fonts & animation helpers                                         */
-/* ------------------------------------------------------------------ */
+// CONTACT FORM
+// 1. Go to https://web3forms.com, enter itsraashad@gmail.com and get your free Access Key.
+// 2. Paste it between the quotes below.
+// Until you add it, the form opens the visitor's email app with the message ready to send.
+const WEB3FORMS_KEY = "";
 
-const DISPLAY = { fontFamily: "'Space Grotesk', Inter, system-ui, sans-serif" };
-const MONO = { fontFamily: "'JetBrains Mono', ui-monospace, monospace" };
-const BODY = { fontFamily: "Inter, system-ui, sans-serif" };
+// CERTIFICATES (PDF files in src/assets)
+// To add SIRA: put sira-certificate.pdf in src/assets, add this line at the top with the other imports:
+//   import siraCertificate from "./assets/sira-certificate.pdf";
+// then change  sira: null  to  sira: siraCertificate
+const certificateFiles = {
+  dmDewa: dmDewaCertificate,
+  sira: null,
+};
+
+// PROJECTS — details shown in the pop-up. Check the developer and scope, and add real numbers in "facts".
+// Example fact:  { value: "180", en: "CCTV cameras", ar: "كاميرا مراقبة" }
+const projects = [
+  { title: "Ellington Beach House", image: ellingtonImg, developer: "Ellington Properties", type: "electrical", year: "", facts: [] },
+  { title: "Pearl House III By Imtiaz", image: pearlImg, developer: "Imtiaz Developments", type: "electrical", year: "", facts: [] },
+  { title: "Terrazzo Residences", image: terrazzoImg, developer: "Taraf", type: "electrical", year: "", facts: [] },
+  { title: "Westwood Grande I", image: westwoodMainImg, developer: "Imtiaz Developments", type: "security", year: "", facts: [] },
+  { title: "Westwood Grande II", image: westwoodGrandeImg, developer: "Imtiaz Developments", type: "security", year: "", facts: [] },
+  { title: "Westwood By Imtiaz", image: westwoodImg, developer: "Imtiaz Developments", type: "smart", year: "", facts: [] },
+];
+
+// EDUCATION — the section appears automatically once you add at least one item (in BOTH en and ar below).
+// Example:
+//   { degree: "B.Sc. Electrical Engineering", school: "University name", year: "2018 — 2022", details: "Graduated with ..." }
+
+/* ================================================================== */
+/*  TEXT — English & Arabic                                           */
+/* ================================================================== */
+
+const T = {
+  en: {
+    dir: "ltr",
+    switchTo: "عربي",
+    logo: "Ali's Portfolio",
+    nav: { home: "Home", about: "About", experience: "Experience", skills: "Skills", projects: "Projects", contact: "Contact" },
+    hero: {
+      based: "Based in Dubai, UAE",
+      hi: "Hi, I'm",
+      name: "Ali",
+      typing: [
+        "DM/DEWA-certified Electrical Engineer",
+        "SIRA-certified Security Systems Engineer",
+        "ELV Systems Specialist",
+        "Electrical & ELV Project Engineer",
+      ],
+      text: "Delivering electrical and low-current systems — from power distribution to CCTV, access control and structured cabling — across high-end residential and infrastructure projects.",
+      cv: "Download CV",
+      contact: "Get in touch",
+      photoName: "Ali Mohamed Rashad",
+      photoRole: "Electrical & ELV Engineer",
+      scroll: "SCROLL",
+    },
+    stats: [
+      { value: 4, suffix: "+", label: "Years of experience" },
+      { value: 6, suffix: "", label: "Major projects delivered" },
+      { value: 2, suffix: "", label: "Authority certifications", showCertificates: true },
+    ],
+    certificates: [
+      { key: "dmDewa", name: "DM/DEWA" },
+      { key: "sira", name: "SIRA" },
+    ],
+    viewCertificate: "View certificate",
+    about: {
+      label: "About",
+      title: "Electrical & ELV engineer driven by precision and innovation.",
+      paragraphs: [
+        "DM/DEWA-certified Electrical Engineer and SIRA-certified Security Systems Engineer passionate about delivering innovative, future-ready electrical and ELV solutions across complex construction and infrastructure projects.",
+        "With extensive hands-on experience spanning underground works, installation, testing, commissioning, and final project handover, I specialize in the seamless integration of advanced electrical and low-current systems including power distribution, lighting, CCTV, access control, intercom systems, structured cabling, BGM, and enterprise networking solutions.",
+        "Driven by precision, performance, and technical excellence, I am recognized for leading multidisciplinary teams, optimizing system performance, and delivering high-quality engineering solutions that combine reliability, efficiency, and modern technology standards.",
+      ],
+      highlights: ["Leadership", "Testing & Commissioning", "Project Management", "Creative Strategy"],
+    },
+    experience: {
+      label: "Experience",
+      title: "Career journey",
+      items: [
+        {
+          role: "Electrical & ELV Engineer",
+          company: "Dove Contracting LLC",
+          year: "2023 — Present",
+          current: true,
+          description:
+            "Leading electrical and ELV system implementation across high-end residential and infrastructure projects, including CCTV, access control, structured cabling, lighting, and power systems while ensuring compliance with DEWA and industry standards.",
+        },
+        {
+          role: "Electrical Engineer Intern",
+          company: "Noor Al Baheya Electromechanical Works",
+          year: "2022 — 2023",
+          description:
+            "Worked on electrical and low-current systems design, installation, testing, and coordination across multidisciplinary MEP projects including firefighting, HVAC, and plumbing integration.",
+        },
+      ],
+    },
+    education: {
+      label: "Education",
+      title: "Education",
+      items: [],
+    },
+    skills: {
+      label: "Skills",
+      title: "Technical expertise",
+      intro: "Hands-on capability across the full lifecycle — design, installation, testing, commissioning and handover.",
+      groups: [
+        { title: "Electrical Systems", icon: "bolt", items: ["Power Distribution", "Lighting Systems", "DEWA Compliance", "Underground Works"] },
+        { title: "ELV & Security", icon: "shield", items: ["CCTV Systems", "Access Control", "Intercom Systems", "BGM"] },
+        { title: "Networks & Cabling", icon: "network", items: ["Structured Cabling", "Enterprise Networking", "System Integration"] },
+        { title: "Design & Delivery", icon: "pen", items: ["AutoCAD", "Testing & Commissioning", "Project Management", "Team Leadership"] },
+      ],
+    },
+    projects: {
+      label: "Projects",
+      title: "Completed projects",
+      intro: "Recently completed projects delivered as the responsible Project Engineer across electrical and ELV systems. Click a project for details.",
+      view: "View details",
+      developer: "Developer",
+      role: "My role",
+      roleValue: "Project Engineer — Electrical & ELV",
+      year: "Year",
+      scope: "Scope of work",
+      close: "Close",
+      types: {
+        electrical: {
+          category: "Electrical & ELV Systems",
+          scope: ["Power distribution & lighting", "CCTV & access control", "Structured cabling & networking", "Testing, commissioning & handover"],
+        },
+        security: {
+          category: "CCTV & Access Control",
+          scope: ["CCTV system installation", "Access control integration", "Security network cabling", "Testing & commissioning"],
+        },
+        smart: {
+          category: "Smart Security Systems",
+          scope: ["Integrated CCTV & access control", "Intercom systems", "Security network infrastructure", "Testing & commissioning"],
+        },
+      },
+    },
+    expertise: {
+      label: "Engineering Expertise",
+      title: "Specialized electrical & ELV systems",
+      intro: "Comprehensive expertise across electrical infrastructure, low-current systems, security solutions, and smart building technologies.",
+    },
+    contact: {
+      label: "Contact",
+      title: "Let’s build something",
+      highlight: "exceptional.",
+      text: "Focused on precision, system integration, and high-performance electrical and ELV infrastructure projects.",
+      direct: "Or reach me directly",
+      email: "Email",
+      whatsapp: "WhatsApp",
+      linkedin: "LinkedIn",
+      form: {
+        name: "Your name",
+        email: "Your email",
+        message: "Your message",
+        send: "Send message",
+        sending: "Sending…",
+        success: "Thank you! Your message was sent — I’ll get back to you soon.",
+        error: "Something went wrong. Please try again or email me directly.",
+        subject: "New message from alirashad.com",
+      },
+    },
+    footer: {
+      role: "Electrical & ELV Engineer · Dubai, UAE",
+      email: "Email",
+      linkedin: "LinkedIn",
+      call: "Call",
+      rights: "All rights reserved.",
+      name: "Ali Mohamed Rashad",
+    },
+  },
+
+  ar: {
+    dir: "rtl",
+    switchTo: "EN",
+    logo: "معرض أعمال علي",
+    nav: { home: "الرئيسية", about: "نبذة", experience: "الخبرات", skills: "المهارات", projects: "المشاريع", contact: "تواصل" },
+    hero: {
+      based: "مقيم في دبي، الإمارات",
+      hi: "مرحباً، أنا",
+      name: "علي",
+      typing: [
+        "مهندس كهرباء معتمد من DM/DEWA",
+        "مهندس أنظمة أمنية معتمد من SIRA",
+        "متخصص في أنظمة التيار المنخفض ELV",
+        "مهندس مشاريع كهرباء و ELV",
+      ],
+      text: "أنفّذ أنظمة الكهرباء والتيار المنخفض — من توزيع الطاقة إلى كاميرات المراقبة والتحكم في الدخول والكابلات الهيكلية — في المشاريع السكنية الفاخرة ومشاريع البنية التحتية.",
+      cv: "تحميل السيرة الذاتية",
+      contact: "تواصل معي",
+      photoName: "علي محمد رشاد",
+      photoRole: "مهندس كهرباء و ELV",
+      scroll: "مرّر",
+    },
+    stats: [
+      { value: 4, suffix: "+", label: "سنوات من الخبرة" },
+      { value: 6, suffix: "", label: "مشاريع رئيسية منفّذة" },
+      { value: 2, suffix: "", label: "شهادات اعتماد رسمية", showCertificates: true },
+    ],
+    certificates: [
+      { key: "dmDewa", name: "DM/DEWA" },
+      { key: "sira", name: "SIRA" },
+    ],
+    viewCertificate: "عرض الشهادة",
+    about: {
+      label: "نبذة",
+      title: "مهندس كهرباء و ELV يقوده الإتقان والابتكار.",
+      paragraphs: [
+        "مهندس كهرباء معتمد من بلدية دبي وهيئة كهرباء ومياه دبي (DM/DEWA)، ومهندس أنظمة أمنية معتمد من SIRA، شغوف بتقديم حلول كهربائية وأنظمة تيار منخفض مبتكرة وجاهزة للمستقبل في مشاريع الإنشاءات والبنية التحتية المعقدة.",
+        "بخبرة عملية واسعة تشمل الأعمال تحت الأرض والتركيب والاختبار والتشغيل والتسليم النهائي للمشاريع، أتخصص في الدمج المتكامل لأنظمة الكهرباء والتيار المنخفض المتقدمة، بما في ذلك توزيع الطاقة والإنارة وكاميرات المراقبة والتحكم في الدخول وأنظمة الإنتركم والكابلات الهيكلية وأنظمة الموسيقى الخلفية (BGM) وحلول الشبكات للمؤسسات.",
+        "مدفوعاً بالدقة والأداء والتميّز التقني، أُعرف بقيادة الفرق متعددة التخصصات، وتحسين أداء الأنظمة، وتقديم حلول هندسية عالية الجودة تجمع بين الموثوقية والكفاءة ومعايير التكنولوجيا الحديثة.",
+      ],
+      highlights: ["القيادة", "الاختبار والتشغيل", "إدارة المشاريع", "التفكير الإبداعي"],
+    },
+    experience: {
+      label: "الخبرات",
+      title: "المسيرة المهنية",
+      items: [
+        {
+          role: "مهندس كهرباء و ELV",
+          company: "Dove Contracting LLC",
+          year: "2023 — حتى الآن",
+          current: true,
+          description:
+            "أقود تنفيذ أنظمة الكهرباء والتيار المنخفض في المشاريع السكنية الفاخرة ومشاريع البنية التحتية، بما يشمل كاميرات المراقبة والتحكم في الدخول والكابلات الهيكلية والإنارة وأنظمة الطاقة، مع ضمان الالتزام بمعايير هيئة كهرباء ومياه دبي والمعايير الصناعية.",
+        },
+        {
+          role: "مهندس كهرباء متدرّب",
+          company: "Noor Al Baheya Electromechanical Works",
+          year: "2022 — 2023",
+          description:
+            "عملت على تصميم وتركيب واختبار وتنسيق أنظمة الكهرباء والتيار المنخفض في مشاريع MEP متعددة التخصصات، بما في ذلك التكامل مع أنظمة مكافحة الحريق والتكييف والسباكة.",
+        },
+      ],
+    },
+    education: {
+      label: "التعليم",
+      title: "التعليم",
+      items: [],
+    },
+    skills: {
+      label: "المهارات",
+      title: "الخبرات التقنية",
+      intro: "قدرات عملية تغطي دورة المشروع بالكامل — التصميم والتركيب والاختبار والتشغيل والتسليم.",
+      groups: [
+        { title: "الأنظمة الكهربائية", icon: "bolt", items: ["توزيع الطاقة", "أنظمة الإنارة", "الالتزام بمعايير DEWA", "الأعمال تحت الأرض"] },
+        { title: "التيار المنخفض والأنظمة الأمنية", icon: "shield", items: ["كاميرات المراقبة CCTV", "التحكم في الدخول", "أنظمة الإنتركم", "أنظمة الموسيقى الخلفية BGM"] },
+        { title: "الشبكات والكابلات", icon: "network", items: ["الكابلات الهيكلية", "شبكات المؤسسات", "تكامل الأنظمة"] },
+        { title: "التصميم والتنفيذ", icon: "pen", items: ["AutoCAD", "الاختبار والتشغيل", "إدارة المشاريع", "قيادة الفرق"] },
+      ],
+    },
+    projects: {
+      label: "المشاريع",
+      title: "المشاريع المنجزة",
+      intro: "أحدث المشاريع التي نفّذتها بصفتي مهندس المشروع المسؤول عن أنظمة الكهرباء والتيار المنخفض. اضغط على أي مشروع لعرض التفاصيل.",
+      view: "عرض التفاصيل",
+      developer: "المطوّر",
+      role: "دوري",
+      roleValue: "مهندس المشروع — الكهرباء و ELV",
+      year: "السنة",
+      scope: "نطاق العمل",
+      close: "إغلاق",
+      types: {
+        electrical: {
+          category: "أنظمة الكهرباء و ELV",
+          scope: ["توزيع الطاقة والإنارة", "كاميرات المراقبة والتحكم في الدخول", "الكابلات الهيكلية والشبكات", "الاختبار والتشغيل والتسليم"],
+        },
+        security: {
+          category: "المراقبة والتحكم في الدخول",
+          scope: ["تركيب أنظمة كاميرات المراقبة", "تكامل أنظمة التحكم في الدخول", "كابلات شبكات الأنظمة الأمنية", "الاختبار والتشغيل"],
+        },
+        smart: {
+          category: "الأنظمة الأمنية الذكية",
+          scope: ["تكامل المراقبة والتحكم في الدخول", "أنظمة الإنتركم", "البنية التحتية لشبكات الأمن", "الاختبار والتشغيل"],
+        },
+      },
+    },
+    expertise: {
+      label: "الخبرة الهندسية",
+      title: "أنظمة الكهرباء و ELV المتخصصة",
+      intro: "خبرة شاملة في البنية التحتية الكهربائية وأنظمة التيار المنخفض والحلول الأمنية وتقنيات المباني الذكية.",
+    },
+    contact: {
+      label: "تواصل",
+      title: "لنبنِ معاً شيئاً",
+      highlight: "استثنائياً.",
+      text: "أركّز على الدقة وتكامل الأنظمة ومشاريع البنية التحتية الكهربائية وأنظمة التيار المنخفض عالية الأداء.",
+      direct: "أو تواصل معي مباشرة",
+      email: "البريد",
+      whatsapp: "واتساب",
+      linkedin: "لينكدإن",
+      form: {
+        name: "اسمك",
+        email: "بريدك الإلكتروني",
+        message: "رسالتك",
+        send: "إرسال الرسالة",
+        sending: "جارٍ الإرسال…",
+        success: "شكراً لك! تم إرسال رسالتك وسأرد عليك قريباً.",
+        error: "حدث خطأ. حاول مرة أخرى أو راسلني مباشرة عبر البريد.",
+        subject: "رسالة جديدة من alirashad.com",
+      },
+    },
+    footer: {
+      role: "مهندس كهرباء و ELV · دبي، الإمارات",
+      email: "البريد",
+      linkedin: "لينكدإن",
+      call: "اتصال",
+      rights: "جميع الحقوق محفوظة.",
+      name: "علي محمد رشاد",
+    },
+  },
+};
+
+const NAV_IDS = ["home", "about", "experience", "skills", "projects", "contact"];
+
+/* ================================================================== */
+/*  Helpers                                                           */
+/* ================================================================== */
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -133,10 +359,28 @@ const fadeUp = {
   show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
 };
 
-const stagger = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12 } },
-};
+const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } };
+
+function fontsFor(lang) {
+  if (lang === "ar") {
+    const arabic = { fontFamily: "'IBM Plex Sans Arabic', Tahoma, sans-serif" };
+    return { display: arabic, mono: arabic, body: arabic, isAr: true };
+  }
+  return {
+    display: { fontFamily: "'Space Grotesk', Inter, system-ui, sans-serif" },
+    mono: { fontFamily: "'JetBrains Mono', ui-monospace, monospace" },
+    body: { fontFamily: "Inter, system-ui, sans-serif" },
+    isAr: false,
+  };
+}
+
+function safeStorage(type) {
+  try {
+    return window[type];
+  } catch {
+    return null;
+  }
+}
 
 function Reveal({ children, className = "", delay = 0 }) {
   return (
@@ -190,6 +434,12 @@ const iconPaths = {
       <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
     </>
   ),
+  cap: (
+    <>
+      <path d="M22 10 12 5 2 10l10 5 10-5z" />
+      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+    </>
+  ),
   sun: (
     <>
       <circle cx="12" cy="12" r="4" />
@@ -200,6 +450,8 @@ const iconPaths = {
   arrow: <path d="M7 17 17 7M8 7h9v9" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
+  check: <path d="M20 6 9 17l-5-5" />,
+  send: <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" />,
 };
 
 function Icon({ name, className = "w-5 h-5" }) {
@@ -212,29 +464,378 @@ function Icon({ name, className = "w-5 h-5" }) {
       strokeWidth="1.7"
       strokeLinecap="round"
       strokeLinejoin="round"
+      aria-hidden="true"
     >
       {iconPaths[name]}
     </svg>
   );
 }
 
-/* ------------------------------------------------------------------ */
+// Glow that follows the mouse on cards
+function trackSpotlight(e) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--x", `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty("--y", `${e.clientY - rect.top}px`);
+}
+
+function Spotlight() {
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+      style={{
+        background: "radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(34,211,238,0.13), transparent 45%)",
+      }}
+    />
+  );
+}
+
+function Label({ children, t, f }) {
+  return (
+    <p style={f.mono} className={`text-xs mb-5 ${f.isAr ? "text-sm" : "uppercase tracking-[0.25em]"} ${t.accent}`}>
+      {children}
+    </p>
+  );
+}
+
+function SectionTitle({ index, label, title, intro, t, f }) {
+  return (
+    <Reveal className="mb-14">
+      <Label t={t} f={f}>
+        {index} / {label}
+      </Label>
+      <h2 style={f.display} className="text-4xl md:text-5xl font-semibold tracking-tight leading-tight max-w-3xl">
+        {title}
+      </h2>
+      {intro && <p className={`mt-6 max-w-2xl text-lg ${t.text60}`}>{intro}</p>}
+    </Reveal>
+  );
+}
+
+/* ---------------------------- Intro loader ------------------------- */
+
+function Loader({ t }) {
+  return (
+    <motion.div
+      key="loader"
+      initial={{ y: 0 }}
+      exit={{ y: "-100%" }}
+      transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+      className={`fixed inset-0 z-[300] flex flex-col items-center justify-center ${t.page}`}
+    >
+      <svg viewBox="0 0 64 64" className="w-24 h-24">
+        <defs>
+          <linearGradient id="loader-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64">
+            <stop offset="0" stopColor="#67e8f9" />
+            <stop offset=".55" stopColor="#38bdf8" />
+            <stop offset="1" stopColor="#2563eb" />
+          </linearGradient>
+        </defs>
+        <motion.path
+          d="M14 50 L32 12 L50 50"
+          fill="none"
+          stroke="url(#loader-g)"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.9, ease: "easeInOut" }}
+        />
+        <motion.path
+          d="M21.5 36.5 H42.5"
+          stroke="url(#loader-g)"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.4, delay: 0.8 }}
+        />
+        <motion.circle
+          cx="32"
+          cy="12"
+          r="3"
+          fill="#ecfeff"
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ scale: [0, 1.6, 1], opacity: 1 }}
+          transition={{ duration: 0.5, delay: 1 }}
+        />
+      </svg>
+
+      <div className={`mt-8 w-40 h-px overflow-hidden ${t.track}`}>
+        <motion.div
+          className="h-full bg-gradient-to-r from-cyan-400 to-blue-500"
+          initial={{ width: "0%" }}
+          animate={{ width: "100%" }}
+          transition={{ duration: 1.4, ease: "easeInOut" }}
+        />
+      </div>
+    </motion.div>
+  );
+}
+
+/* ---------------------------- Project pop-up ----------------------- */
+
+function ProjectModal({ project, index, c, lang, t, f, onClose }) {
+  const type = c.projects.types[project.type];
+
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [onClose]);
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center p-0 sm:p-6"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.3 }}
+    >
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={onClose} />
+
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-label={project.title}
+        initial={{ y: 60, opacity: 0, scale: 0.97 }}
+        animate={{ y: 0, opacity: 1, scale: 1 }}
+        exit={{ y: 40, opacity: 0, scale: 0.98 }}
+        transition={{ duration: 0.5, ease: EASE }}
+        className={`relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-t-[32px] sm:rounded-[32px] border ${t.modal}`}
+      >
+        <div className="relative h-56 sm:h-80 overflow-hidden">
+          <motion.img
+            layoutId={`project-image-${index}`}
+            src={project.image}
+            alt={project.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+          <button
+            onClick={onClose}
+            aria-label={c.projects.close}
+            className="absolute top-4 end-4 w-11 h-11 grid place-items-center rounded-full bg-black/50 backdrop-blur border border-white/20 text-white hover:bg-black/70 transition"
+          >
+            <Icon name="close" />
+          </button>
+          <div className="absolute bottom-0 inset-x-0 p-6 sm:p-8 text-white">
+            <p style={f.mono} className={`text-[11px] text-cyan-300 mb-2 ${f.isAr ? "text-xs" : "uppercase tracking-[0.2em]"}`}>
+              {type.category}
+            </p>
+            <h3 style={f.display} className="text-3xl sm:text-4xl font-semibold" dir="ltr">
+              {project.title}
+            </h3>
+          </div>
+        </div>
+
+        <div className="p-6 sm:p-8">
+          <div className={`grid sm:grid-cols-3 gap-4 pb-8 mb-8 border-b ${t.border}`}>
+            <InfoItem label={c.projects.developer} value={project.developer} t={t} />
+            <InfoItem label={c.projects.role} value={c.projects.roleValue} t={t} />
+            {project.year && <InfoItem label={c.projects.year} value={project.year} t={t} />}
+          </div>
+
+          {project.facts.length > 0 && (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+              {project.facts.map((fact) => (
+                <div key={fact.en} className={`p-4 rounded-2xl border ${t.card}`}>
+                  <p style={f.display} className="text-2xl font-semibold text-cyan-400">
+                    {fact.value}
+                  </p>
+                  <p className={`text-sm mt-1 ${t.text60}`}>{fact[lang]}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <h4 style={f.display} className="text-lg font-semibold mb-4">
+            {c.projects.scope}
+          </h4>
+          <ul className="grid sm:grid-cols-2 gap-3">
+            {type.scope.map((item) => (
+              <li key={item} className={`flex items-center gap-3 ${t.text70}`}>
+                <span className="w-6 h-6 grid place-items-center rounded-full bg-cyan-400/10 text-cyan-400 shrink-0">
+                  <Icon name="check" className="w-3.5 h-3.5" />
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+function InfoItem({ label, value, t }) {
+  return (
+    <div>
+      <p className={`text-xs mb-1 ${t.text50}`}>{label}</p>
+      <p className="font-medium">{value}</p>
+    </div>
+  );
+}
+
+/* ---------------------------- Contact form ------------------------- */
+
+function ContactForm({ c, t, f }) {
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const form = c.contact.form;
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const name = data.get("name");
+    const email = data.get("email");
+    const message = data.get("message");
+
+    if (!WEB3FORMS_KEY) {
+      const body = `${message}\n\n— ${name} (${email})`;
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: form.subject, from_name: name, name, email, message }),
+      });
+      const json = await res.json();
+      if (json.success) {
+        setStatus("success");
+        e.target.reset();
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  const field = `w-full rounded-2xl border px-5 py-4 outline-none transition ${t.input}`;
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="grid sm:grid-cols-2 gap-4">
+        <input name="name" required placeholder={form.name} className={field} style={f.body} />
+        <input name="email" type="email" required placeholder={form.email} className={field} style={f.body} dir="ltr" />
+      </div>
+      <textarea name="message" required rows={5} placeholder={form.message} className={`${field} resize-none`} style={f.body} />
+
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className={`group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-medium transition-all duration-300 disabled:opacity-60 ${t.primaryBtn}`}
+      >
+        {status === "sending" ? form.sending : form.send}
+        <Icon name="send" className="w-4 h-4 rtl:-scale-x-100 transition-transform group-hover:translate-x-0.5" />
+      </button>
+
+      <AnimatePresence>
+        {(status === "success" || status === "error") && (
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            className={`text-sm ${status === "success" ? "text-emerald-400" : "text-red-400"}`}
+          >
+            {status === "success" ? form.success : form.error}
+          </motion.p>
+        )}
+      </AnimatePresence>
+    </form>
+  );
+}
+
+/* ---------------------------- Small buttons ------------------------ */
+
+function ThemeToggle({ darkMode, setDarkMode, t }) {
+  return (
+    <button
+      onClick={() => setDarkMode(!darkMode)}
+      aria-label="Toggle light and dark mode"
+      className={`w-10 h-10 grid place-items-center rounded-full border transition hover:border-cyan-400 hover:text-cyan-400 ${t.borderStrong}`}
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={darkMode ? "sun" : "moon"}
+          initial={{ rotate: -90, opacity: 0 }}
+          animate={{ rotate: 0, opacity: 1 }}
+          exit={{ rotate: 90, opacity: 0 }}
+          transition={{ duration: 0.25 }}
+        >
+          <Icon name={darkMode ? "sun" : "moon"} className="w-[18px] h-[18px]" />
+        </motion.span>
+      </AnimatePresence>
+    </button>
+  );
+}
+
+function LanguageToggle({ lang, setLang, c, t }) {
+  return (
+    <button
+      onClick={() => setLang(lang === "en" ? "ar" : "en")}
+      aria-label="Switch language"
+      style={{ fontFamily: lang === "en" ? "'IBM Plex Sans Arabic', Tahoma, sans-serif" : "Inter, system-ui, sans-serif" }}
+      className={`h-10 min-w-10 px-3 grid place-items-center rounded-full border text-sm font-medium transition hover:border-cyan-400 hover:text-cyan-400 ${t.borderStrong}`}
+    >
+      {c.switchTo}
+    </button>
+  );
+}
+
+/* ================================================================== */
 /*  Page                                                              */
-/* ------------------------------------------------------------------ */
+/* ================================================================== */
 
 export default function ModernCVWebsite() {
   const [darkMode, setDarkMode] = useState(true);
+  const [lang, setLang] = useState(() => {
+    const saved = safeStorage("localStorage")?.getItem("lang");
+    return saved === "ar" ? "ar" : "en";
+  });
+  const [loading, setLoading] = useState(() => !safeStorage("sessionStorage")?.getItem("introSeen"));
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("home");
   const [isDesktop, setIsDesktop] = useState(false);
+  const [openProject, setOpenProject] = useState(null);
+
+  const c = T[lang];
+  const f = fontsFor(lang);
 
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   const heroY = useTransform(scrollY, [0, 600], [0, 120]);
   const heroOpacity = useTransform(scrollY, [0, 500], [1, 0.15]);
 
-  // Parallax/fade on the hero only on large screens (on phones the photo is below the text)
+  // Intro loader (shown once per visit)
+  useEffect(() => {
+    if (!loading) return;
+    const timer = setTimeout(() => {
+      setLoading(false);
+      safeStorage("sessionStorage")?.setItem("introSeen", "1");
+    }, 1700);
+    return () => clearTimeout(timer);
+  }, [loading]);
+
+  // Language: direction, page language, remember choice
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = c.dir;
+    safeStorage("localStorage")?.setItem("lang", lang);
+  }, [lang, c.dir]);
+
+  // Hero parallax only on large screens
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
     const update = () => setIsDesktop(mq.matches);
@@ -243,12 +844,10 @@ export default function ModernCVWebsite() {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  // Smooth scrolling for the nav links
   useEffect(() => {
     document.documentElement.style.scrollBehavior = "smooth";
   }, []);
 
-  // Navbar gets a background once you scroll
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -262,12 +861,12 @@ export default function ModernCVWebsite() {
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    navLinks.forEach(({ id }) => {
+    NAV_IDS.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, []);
+  }, [lang]);
 
   const t = darkMode
     ? {
@@ -289,6 +888,9 @@ export default function ModernCVWebsite() {
         primaryBtn: "bg-white text-black hover:bg-cyan-300",
         ghostBtn: "border-white/20 hover:border-cyan-400 hover:text-cyan-300",
         grid: "rgba(255,255,255,0.05)",
+        track: "bg-white/10",
+        modal: "bg-[#0b0f14] border-white/10 text-white",
+        input: "bg-white/[0.04] border-white/10 text-white placeholder:text-white/35 focus:border-cyan-400",
       }
     : {
         page: "bg-[#f7f9fb] text-slate-900",
@@ -309,45 +911,37 @@ export default function ModernCVWebsite() {
         primaryBtn: "bg-slate-900 text-white hover:bg-cyan-700",
         ghostBtn: "border-black/20 hover:border-cyan-600 hover:text-cyan-700",
         grid: "rgba(15,23,42,0.06)",
+        track: "bg-black/10",
+        modal: "bg-white border-black/10 text-slate-900",
+        input: "bg-white border-black/10 text-slate-900 placeholder:text-slate-400 focus:border-cyan-600",
       };
 
-  const Label = ({ children }) => (
-    <p style={MONO} className={`text-xs uppercase tracking-[0.25em] mb-5 ${t.accent}`}>
-      {children}
-    </p>
-  );
+  // Section numbers (Education only counts when it has items)
+  const showEducation = c.education.items.length > 0;
+  const order = ["about", "experience", ...(showEducation ? ["education"] : []), "skills", "projects", "expertise", "contact"];
+  const num = (key) => String(order.indexOf(key) + 1).padStart(2, "0");
 
-  const SectionTitle = ({ index, label, title, intro }) => (
-    <Reveal className="mb-14">
-      <Label>
-        {index} / {label}
-      </Label>
-      <h2 style={DISPLAY} className="text-4xl md:text-5xl font-semibold tracking-tight leading-tight max-w-3xl">
-        {title}
-      </h2>
-      {intro && <p className={`mt-6 max-w-2xl text-lg ${t.text60}`}>{intro}</p>}
-    </Reveal>
-  );
+  const heroVisible = loading ? "hidden" : "show";
 
   return (
     <MotionConfig reducedMotion="user">
+      <AnimatePresence>{loading && <Loader t={t} />}</AnimatePresence>
+
       {/* Scroll progress bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-400 to-blue-500 z-[9999]"
-        style={{ scaleX: progress, transformOrigin: "0%" }}
+        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-400 to-blue-500 z-[150]"
+        style={{ scaleX: progress, transformOrigin: c.dir === "rtl" ? "100%" : "0%" }}
       />
 
-      <div style={BODY} className={`min-h-screen overflow-hidden transition-colors duration-500 ${t.page}`}>
+      <div dir={c.dir} style={f.body} className={`min-h-screen overflow-hidden transition-colors duration-500 ${t.page}`}>
         {/* ============================ NAVBAR ============================ */}
         <motion.nav
           initial={{ y: -80 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.8, ease: EASE }}
+          animate={{ y: loading ? -80 : 0 }}
+          transition={{ duration: 0.8, ease: EASE, delay: loading ? 0 : 0.3 }}
           style={{ transform: "translateZ(0)" }}
-          className={`fixed top-0 inset-x-0 z-[100] isolate border-b ${t.navText} transition-all duration-500 ${
-            scrolled || menuOpen
-              ? `backdrop-blur-xl ${t.nav}`
-              : `backdrop-blur-md md:backdrop-blur-0 border-transparent ${t.navTop}`
+          className={`fixed top-0 inset-x-0 z-[100] isolate border-b transition-colors duration-500 ${t.navText} ${
+            scrolled || menuOpen ? `backdrop-blur-xl ${t.nav}` : `backdrop-blur-md md:backdrop-blur-0 border-transparent ${t.navTop}`
           }`}
         >
           <div
@@ -355,32 +949,31 @@ export default function ModernCVWebsite() {
               scrolled ? "py-3" : "py-5"
             }`}
           >
-            <a href="#home" style={DISPLAY} className="font-semibold text-lg tracking-tight">
-              Ali's Portfolio
+            <a href="#home" style={f.display} className="font-semibold text-lg tracking-tight">
+              {c.logo}
             </a>
 
             <div className="hidden md:flex items-center gap-8 text-sm">
-              {navLinks.map(({ id, label }) => (
+              {NAV_IDS.map((id) => (
                 <a
                   key={id}
                   href={`#${id}`}
-                  className={`relative py-1 transition-colors ${
-                    active === id ? t.accent : `${t.text70} hover:text-cyan-400`
-                  }`}
+                  className={`relative py-1 transition-colors ${active === id ? t.accent : `${t.text70} hover:text-cyan-400`}`}
                 >
-                  {label}
+                  {c.nav[id]}
                   {active === id && (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className="absolute left-0 right-0 -bottom-1 h-[2px] rounded-full bg-cyan-400"
-                    />
+                    <motion.span layoutId="nav-underline" className="absolute left-0 right-0 -bottom-1 h-[2px] rounded-full bg-cyan-400" />
                   )}
                 </a>
               ))}
-              <ThemeToggle darkMode={darkMode} setDarkMode={setDarkMode} t={t} />
+              <div className="flex items-center gap-2">
+                <LanguageToggle lang={lang} setLang={setLang} c={c} t={t} />
+                <ThemeToggle darkMode={darkMode} setDarkMode={setDarkMode} t={t} />
+              </div>
             </div>
 
-            <div className="flex md:hidden items-center gap-3">
+            <div className="flex md:hidden items-center gap-2">
+              <LanguageToggle lang={lang} setLang={setLang} c={c} t={t} />
               <ThemeToggle darkMode={darkMode} setDarkMode={setDarkMode} t={t} />
               <button
                 onClick={() => setMenuOpen(!menuOpen)}
@@ -402,15 +995,15 @@ export default function ModernCVWebsite() {
                 className="md:hidden overflow-hidden"
               >
                 <div className={`px-6 py-6 flex flex-col gap-5 border-t ${t.border}`}>
-                  {navLinks.map(({ id, label }) => (
+                  {NAV_IDS.map((id) => (
                     <a
                       key={id}
                       href={`#${id}`}
                       onClick={() => setMenuOpen(false)}
-                      style={DISPLAY}
+                      style={f.display}
                       className={`text-2xl ${active === id ? t.accent : ""}`}
                     >
-                      {label}
+                      {c.nav[id]}
                     </a>
                   ))}
                 </div>
@@ -419,545 +1012,527 @@ export default function ModernCVWebsite() {
           </AnimatePresence>
         </motion.nav>
 
-        {/* ============================= HERO ============================= */}
-        <section id="home" className="relative min-h-screen flex items-center px-6 md:px-20 pt-32 pb-24">
-          <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-            {/* Blueprint grid */}
-            <div
-              className="absolute inset-0"
-              style={{
-                backgroundImage: `linear-gradient(${t.grid} 1px, transparent 1px), linear-gradient(90deg, ${t.grid} 1px, transparent 1px)`,
-                backgroundSize: "56px 56px",
-                maskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%)",
-                WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%)",
-              }}
-            />
-            {/* Slow glowing lights */}
-            <motion.div
-              animate={{ x: [0, 40, 0], y: [0, 30, 0] }}
-              transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-cyan-500/20 blur-[160px]"
-            />
-            <motion.div
-              animate={{ x: [0, -40, 0], y: [0, -25, 0] }}
-              transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -bottom-48 -right-40 w-[560px] h-[560px] rounded-full bg-blue-600/20 blur-[180px]"
-            />
-            {/* Scanning line */}
-            <motion.div
-              animate={{ top: ["8%", "92%", "8%"] }}
-              transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent"
-            />
-          </div>
-
-          <motion.div
-            style={isDesktop ? { y: heroY, opacity: heroOpacity } : undefined}
-            className="relative z-10 max-w-7xl mx-auto w-full grid lg:grid-cols-[1.2fr_1fr] gap-16 items-center"
-          >
-            <motion.div variants={stagger} initial="hidden" animate="show">
-              <motion.div
-                variants={fadeUp}
-                className={`inline-flex items-center gap-2.5 px-4 py-2 rounded-full border text-sm mb-8 ${t.pill}`}
-              >
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                </span>
-                Based in Dubai, UAE
-              </motion.div>
-
-              <motion.h1
-                variants={fadeUp}
-                style={DISPLAY}
-                className="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight leading-[1.05] mb-6"
-              >
-                Hi, I'm{" "}
-                <span className={`bg-gradient-to-r ${t.gradient} bg-clip-text text-transparent`}>Ali</span>
-              </motion.h1>
-
-              <motion.p variants={fadeUp} style={MONO} className={`text-sm md:text-base mb-6 min-h-[1.5rem] ${t.accent}`}>
-                {"> "}
-                <TypeAnimation
-                  sequence={[
-                    "DM/DEWA-certified Electrical Engineer",
-                    2000,
-                    "SIRA-certified Security Systems Engineer",
-                    2000,
-                    "ELV Systems Specialist",
-                    2000,
-                    "Electrical & ELV Project Engineer",
-                    2000,
-                  ]}
-                  wrapper="span"
-                  speed={50}
-                  repeat={Infinity}
-                />
-              </motion.p>
-
-              <motion.p variants={fadeUp} className={`text-lg leading-relaxed max-w-xl mb-10 ${t.text70}`}>
-                Delivering electrical and low-current systems — from power distribution to CCTV, access control and
-                structured cabling — across high-end residential and infrastructure projects.
-              </motion.p>
-
-              <motion.div variants={fadeUp} className="flex flex-wrap gap-4">
-                <a
-                  href={myCV}
-                  download
-                  className={`group inline-flex items-center gap-2 px-7 py-4 rounded-full font-medium transition-all duration-300 ${t.primaryBtn}`}
-                >
-                  Download CV
-                  <Icon name="arrow" className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-                <a
-                  href="#contact"
-                  className={`px-7 py-4 rounded-full border font-medium transition-all duration-300 ${t.ghostBtn}`}
-                >
-                  Get in touch
-                </a>
-              </motion.div>
-            </motion.div>
-
-            {/* Profile photo with camera-viewfinder frame */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.1, ease: EASE, delay: 0.3 }}
-              className="relative mx-auto w-full max-w-[380px]"
-            >
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                className="relative"
-              >
-                <div className="absolute -inset-6 rounded-[40px] bg-gradient-to-br from-cyan-400/25 to-blue-600/10 blur-2xl" />
-
-                <div className={`relative aspect-[4/5] rounded-[28px] overflow-hidden border ${t.borderStrong}`}>
-                  <img src={profilePic} alt="Ali Mohamed Rashad" className="w-full h-full object-cover" />
-
-                  <div
-                    style={MONO}
-                    className="absolute top-4 left-4 flex items-center gap-2 px-2.5 py-1 rounded-md bg-black/50 backdrop-blur text-[10px] tracking-widest text-white"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-                    REC · CAM 01
-                  </div>
-
-                  <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/90 via-black/40 to-transparent text-white">
-                    <p style={DISPLAY} className="text-xl font-semibold">
-                      Ali Mohamed Rashad
-                    </p>
-                    <p className="text-sm text-white/70">Electrical & ELV Engineer</p>
-                  </div>
-                </div>
-
-                {[
-                  "-top-3 -left-3 border-t-2 border-l-2 rounded-tl-xl",
-                  "-top-3 -right-3 border-t-2 border-r-2 rounded-tr-xl",
-                  "-bottom-3 -left-3 border-b-2 border-l-2 rounded-bl-xl",
-                  "-bottom-3 -right-3 border-b-2 border-r-2 rounded-br-xl",
-                ].map((pos) => (
-                  <span key={pos} className={`absolute w-9 h-9 border-cyan-400 ${pos}`} />
-                ))}
-              </motion.div>
-            </motion.div>
-          </motion.div>
-
-          {/* Scroll hint */}
-          <motion.a
-            href="#about"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.6 }}
-            style={MONO}
-            className={`absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-[10px] tracking-[0.3em] ${t.text50}`}
-          >
-            <span className={`w-6 h-10 rounded-full border-2 flex justify-center pt-2 ${t.borderStrong}`}>
-              <motion.span
-                animate={{ y: [0, 12, 0], opacity: [1, 0, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="w-1 h-2 rounded-full bg-cyan-400"
+        {/* Page content fades in again when the language changes */}
+        <motion.main key={lang} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
+          {/* ============================= HERO ============================= */}
+          <section id="home" className="relative min-h-screen flex items-center px-6 md:px-20 pt-32 pb-24">
+            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+              <div
+                className="absolute inset-0"
+                style={{
+                  backgroundImage: `linear-gradient(${t.grid} 1px, transparent 1px), linear-gradient(90deg, ${t.grid} 1px, transparent 1px)`,
+                  backgroundSize: "56px 56px",
+                  maskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%)",
+                  WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%)",
+                }}
               />
-            </span>
-            SCROLL
-          </motion.a>
-        </section>
-
-        {/* ============================= STATS ============================ */}
-        <section className={`border-y ${t.border}`}>
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.4 }}
-            className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3"
-          >
-            {stats.map((s, i) => (
               <motion.div
-                key={s.label}
-                variants={fadeUp}
-                className={`px-6 md:px-10 py-10 ${i > 0 ? `border-t sm:border-t-0 sm:border-l ${t.border}` : ""}`}
-              >
-                <p style={DISPLAY} className="text-4xl md:text-5xl font-semibold tracking-tight">
-                  <CountUp to={s.value} />
-                  <span className="text-cyan-400">{s.suffix}</span>
-                </p>
-                <p className={`mt-2 text-sm ${t.text60}`}>
-                  {s.label}
-                  {s.showCertificates && (
-                    <>
-                      {" — "}
-                      {certificates.map((c, ci) => (
-                        <span key={c.name}>
-                          {ci > 0 && " · "}
-                          {c.file ? (
-                            <a
-                              href={c.file}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              title={`View ${c.name} certificate`}
-                              className={`inline-flex items-center gap-1 font-medium underline underline-offset-4 decoration-current/40 hover:decoration-current transition ${t.accent}`}
-                            >
-                              {c.name}
-                              <Icon name="arrow" className="w-3 h-3" />
-                            </a>
-                          ) : (
-                            c.name
-                          )}
-                        </span>
-                      ))}
-                    </>
-                  )}
-                </p>
+                animate={{ x: [0, 40, 0], y: [0, 30, 0] }}
+                transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-cyan-500/20 blur-[160px]"
+              />
+              <motion.div
+                animate={{ x: [0, -40, 0], y: [0, -25, 0] }}
+                transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -bottom-48 -right-40 w-[560px] h-[560px] rounded-full bg-blue-600/20 blur-[180px]"
+              />
+              <motion.div
+                animate={{ top: ["8%", "92%", "8%"] }}
+                transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent"
+              />
+            </div>
+
+            <motion.div
+              style={isDesktop ? { y: heroY, opacity: heroOpacity } : undefined}
+              className="relative z-10 max-w-7xl mx-auto w-full grid lg:grid-cols-[1.2fr_1fr] gap-16 items-center"
+            >
+              <motion.div variants={stagger} initial="hidden" animate={heroVisible}>
+                <motion.div variants={fadeUp} className={`inline-flex items-center gap-2.5 px-4 py-2 rounded-full border text-sm mb-8 ${t.pill}`}>
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                  </span>
+                  {c.hero.based}
+                </motion.div>
+
+                <motion.h1
+                  variants={fadeUp}
+                  style={f.display}
+                  className="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight leading-[1.15] mb-6"
+                >
+                  {c.hero.hi}{" "}
+                  <span className={`bg-gradient-to-r ${t.gradient} bg-clip-text text-transparent`}>{c.hero.name}</span>
+                </motion.h1>
+
+                <motion.p variants={fadeUp} style={f.mono} className={`text-sm md:text-base mb-6 min-h-[1.5rem] ${t.accent}`}>
+                  {"> "}
+                  <TypeAnimation
+                    key={lang}
+                    sequence={c.hero.typing.flatMap((line) => [line, 2000])}
+                    wrapper="span"
+                    speed={50}
+                    repeat={Infinity}
+                  />
+                </motion.p>
+
+                <motion.p variants={fadeUp} className={`text-lg leading-relaxed max-w-xl mb-10 ${t.text70}`}>
+                  {c.hero.text}
+                </motion.p>
+
+                <motion.div variants={fadeUp} className="flex flex-wrap gap-4">
+                  <a
+                    href={myCV}
+                    download
+                    className={`group inline-flex items-center gap-2 px-7 py-4 rounded-full font-medium transition-all duration-300 ${t.primaryBtn}`}
+                  >
+                    {c.hero.cv}
+                    <Icon name="arrow" className="w-4 h-4 rtl:-scale-x-100 transition-transform group-hover:-translate-y-0.5" />
+                  </a>
+                  <a href="#contact" className={`px-7 py-4 rounded-full border font-medium transition-all duration-300 ${t.ghostBtn}`}>
+                    {c.hero.contact}
+                  </a>
+                </motion.div>
               </motion.div>
-            ))}
-          </motion.div>
-        </section>
 
-        {/* ============================= ABOUT ============================ */}
-        <section id="about" className={`scroll-mt-20 px-6 md:px-20 py-28 border-b ${t.border}`}>
-          <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_1.3fr] gap-14">
-            <SectionTitle
-              index="01"
-              label="About"
-              title="Electrical & ELV engineer driven by precision and innovation."
-            />
+              {/* Profile photo with camera-viewfinder frame */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={loading ? { opacity: 0, scale: 0.94 } : { opacity: 1, scale: 1 }}
+                transition={{ duration: 1.1, ease: EASE, delay: 0.3 }}
+                className="relative mx-auto w-full max-w-[380px]"
+              >
+                <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="relative">
+                  <div className="absolute -inset-6 rounded-[40px] bg-gradient-to-br from-cyan-400/25 to-blue-600/10 blur-2xl" />
+                  <div className={`relative aspect-[4/5] rounded-[28px] overflow-hidden border ${t.borderStrong}`}>
+                    <img src={profilePic} alt={c.hero.photoName} className="w-full h-full object-cover" />
+                    <div
+                      style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }}
+                      dir="ltr"
+                      className="absolute top-4 left-4 flex items-center gap-2 px-2.5 py-1 rounded-md bg-black/50 backdrop-blur text-[10px] tracking-widest text-white"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+                      REC · CAM 01
+                    </div>
+                    <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/90 via-black/40 to-transparent text-white">
+                      <p style={f.display} className="text-xl font-semibold">
+                        {c.hero.photoName}
+                      </p>
+                      <p className="text-sm text-white/70">{c.hero.photoRole}</p>
+                    </div>
+                  </div>
+                  {[
+                    "-top-3 -left-3 border-t-2 border-l-2 rounded-tl-xl",
+                    "-top-3 -right-3 border-t-2 border-r-2 rounded-tr-xl",
+                    "-bottom-3 -left-3 border-b-2 border-l-2 rounded-bl-xl",
+                    "-bottom-3 -right-3 border-b-2 border-r-2 rounded-br-xl",
+                  ].map((pos) => (
+                    <span key={pos} className={`absolute w-9 h-9 border-cyan-400 ${pos}`} />
+                  ))}
+                </motion.div>
+              </motion.div>
+            </motion.div>
 
-            <div>
-              <div className="space-y-5 mb-10">
-                {aboutParagraphs.map((text, i) => (
-                  <Reveal key={i} delay={i * 0.1}>
-                    <p className={`leading-relaxed text-lg ${t.text70}`}>{text}</p>
-                  </Reveal>
-                ))}
+            <motion.a
+              href="#about"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: loading ? 0 : 1 }}
+              transition={{ delay: 1.2 }}
+              style={f.mono}
+              className={`absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-[10px] ${f.isAr ? "" : "tracking-[0.3em]"} ${t.text50}`}
+            >
+              <span className={`w-6 h-10 rounded-full border-2 flex justify-center pt-2 ${t.borderStrong}`}>
+                <motion.span
+                  animate={{ y: [0, 12, 0], opacity: [1, 0, 1] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                  className="w-1 h-2 rounded-full bg-cyan-400"
+                />
+              </span>
+              {c.hero.scroll}
+            </motion.a>
+          </section>
+
+          {/* ============================= STATS ============================ */}
+          <section className={`border-y ${t.border}`}>
+            <motion.div
+              variants={stagger}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.4 }}
+              className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3"
+            >
+              {c.stats.map((s, i) => (
+                <motion.div
+                  key={s.label}
+                  variants={fadeUp}
+                  className={`px-6 md:px-10 py-10 ${i > 0 ? `border-t sm:border-t-0 sm:border-s ${t.border}` : ""}`}
+                >
+                  <p style={f.display} className="text-4xl md:text-5xl font-semibold tracking-tight">
+                    <CountUp to={s.value} />
+                    <span className="text-cyan-400">{s.suffix}</span>
+                  </p>
+                  <p className={`mt-2 text-sm ${t.text60}`}>
+                    {s.label}
+                    {s.showCertificates && (
+                      <>
+                        {" — "}
+                        {c.certificates.map((cert, ci) => {
+                          const file = certificateFiles[cert.key];
+                          return (
+                            <span key={cert.key}>
+                              {ci > 0 && " · "}
+                              {file ? (
+                                <a
+                                  href={file}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  title={c.viewCertificate}
+                                  className={`inline-flex items-center gap-1 font-medium underline underline-offset-4 hover:opacity-80 transition ${t.accent}`}
+                                >
+                                  {cert.name}
+                                  <Icon name="arrow" className="w-3 h-3 rtl:-scale-x-100" />
+                                </a>
+                              ) : (
+                                cert.name
+                              )}
+                            </span>
+                          );
+                        })}
+                      </>
+                    )}
+                  </p>
+                </motion.div>
+              ))}
+            </motion.div>
+          </section>
+
+          {/* ============================= ABOUT ============================ */}
+          <section id="about" className={`scroll-mt-20 px-6 md:px-20 py-28 border-b ${t.border}`}>
+            <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_1.3fr] gap-14">
+              <SectionTitle index={num("about")} label={c.about.label} title={c.about.title} t={t} f={f} />
+              <div>
+                <div className="space-y-5 mb-10">
+                  {c.about.paragraphs.map((text, i) => (
+                    <Reveal key={i} delay={i * 0.1}>
+                      <p className={`leading-relaxed text-lg ${t.text70}`}>{text}</p>
+                    </Reveal>
+                  ))}
+                </div>
+                <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }} className="flex flex-wrap gap-3">
+                  {c.about.highlights.map((h) => (
+                    <motion.span key={h} variants={fadeUp} className={`px-4 py-2 rounded-full border text-sm ${t.pill}`}>
+                      {h}
+                    </motion.span>
+                  ))}
+                </motion.div>
               </div>
+            </div>
+          </section>
 
+          {/* =========================== EXPERIENCE ========================= */}
+          <section id="experience" className={`scroll-mt-20 px-6 md:px-20 py-28 border-b ${t.border}`}>
+            <div className="max-w-5xl mx-auto">
+              <SectionTitle index={num("experience")} label={c.experience.label} title={c.experience.title} t={t} f={f} />
+              <Timeline items={c.experience.items} t={t} f={f} />
+            </div>
+          </section>
+
+          {/* =========================== EDUCATION ========================== */}
+          {showEducation && (
+            <section id="education" className={`scroll-mt-20 px-6 md:px-20 py-28 border-b ${t.border}`}>
+              <div className="max-w-5xl mx-auto">
+                <SectionTitle index={num("education")} label={c.education.label} title={c.education.title} t={t} f={f} />
+                <div className="grid gap-6">
+                  {c.education.items.map((item, i) => (
+                    <Reveal key={item.degree} delay={i * 0.1}>
+                      <div
+                        onMouseMove={trackSpotlight}
+                        className={`group relative overflow-hidden p-8 rounded-3xl border flex flex-col sm:flex-row gap-6 transition-colors duration-500 hover:border-cyan-400/50 ${t.card}`}
+                      >
+                        <Spotlight />
+                        <span className="w-14 h-14 shrink-0 grid place-items-center rounded-2xl bg-cyan-400/10 text-cyan-400">
+                          <Icon name="cap" className="w-7 h-7" />
+                        </span>
+                        <div className="relative flex-1">
+                          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+                            <div>
+                              <h3 style={f.display} className="text-2xl font-semibold">
+                                {item.degree}
+                              </h3>
+                              <p className={`mt-1 ${t.text60}`}>{item.school}</p>
+                            </div>
+                            {item.year && (
+                              <span style={f.mono} className={`text-xs tracking-wider px-3 py-1.5 rounded-full border self-start ${t.pill}`}>
+                                {item.year}
+                              </span>
+                            )}
+                          </div>
+                          {item.details && <p className={`mt-4 leading-relaxed ${t.text70}`}>{item.details}</p>}
+                        </div>
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* ============================= SKILLS =========================== */}
+          <section id="skills" className={`scroll-mt-20 px-6 md:px-20 py-28 border-b ${t.border}`}>
+            <div className="max-w-6xl mx-auto">
+              <SectionTitle index={num("skills")} label={c.skills.label} title={c.skills.title} intro={c.skills.intro} t={t} f={f} />
               <motion.div
                 variants={stagger}
                 initial="hidden"
                 whileInView="show"
-                viewport={{ once: true }}
-                className="flex flex-wrap gap-3"
+                viewport={{ once: true, amount: 0.15 }}
+                className="grid sm:grid-cols-2 gap-6"
               >
-                {highlights.map((h) => (
-                  <motion.span
-                    key={h}
+                {c.skills.groups.map((group) => (
+                  <motion.div
+                    key={group.title}
                     variants={fadeUp}
-                    className={`px-4 py-2 rounded-full border text-sm ${t.pill}`}
+                    whileHover={{ y: -4 }}
+                    onMouseMove={trackSpotlight}
+                    className={`group relative overflow-hidden p-8 rounded-3xl border transition-colors duration-500 hover:border-cyan-400/50 ${t.card}`}
                   >
-                    {h}
-                  </motion.span>
+                    <Spotlight />
+                    <div className="relative flex items-center gap-4 mb-6">
+                      <span className="w-11 h-11 grid place-items-center rounded-2xl bg-cyan-400/10 text-cyan-400 transition-transform duration-500 group-hover:scale-110">
+                        <Icon name={group.icon} />
+                      </span>
+                      <h3 style={f.display} className="text-xl font-semibold">
+                        {group.title}
+                      </h3>
+                    </div>
+                    <ul className="relative space-y-3">
+                      {group.items.map((item) => (
+                        <li key={item} className={`flex items-center gap-3 ${t.text70}`}>
+                          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
                 ))}
               </motion.div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* =========================== EXPERIENCE ========================= */}
-        <section id="experience" className={`scroll-mt-20 px-6 md:px-20 py-28 border-b ${t.border}`}>
-          <div className="max-w-5xl mx-auto">
-            <SectionTitle index="02" label="Experience" title="Career journey" />
-
-            <div className="relative">
+          {/* ============================ PROJECTS ========================== */}
+          <section id="projects" className={`scroll-mt-20 px-6 md:px-20 py-28 border-b ${t.border}`}>
+            <div className="max-w-7xl mx-auto">
+              <SectionTitle index={num("projects")} label={c.projects.label} title={c.projects.title} intro={c.projects.intro} t={t} f={f} />
               <motion.div
-                initial={{ scaleY: 0 }}
-                whileInView={{ scaleY: 1 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 1.4, ease: EASE }}
-                style={{ transformOrigin: "top" }}
-                className="absolute left-[7px] top-3 bottom-3 w-px bg-gradient-to-b from-cyan-400 via-cyan-400/40 to-transparent"
-              />
+                variants={stagger}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.1 }}
+                className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+              >
+                {projects.map((project, i) => (
+                  <motion.button
+                    type="button"
+                    key={project.title}
+                    variants={fadeUp}
+                    whileHover={{ y: -6 }}
+                    onClick={() => setOpenProject(i)}
+                    onMouseMove={trackSpotlight}
+                    aria-label={`${c.projects.view}: ${project.title}`}
+                    className={`group relative overflow-hidden rounded-3xl border h-[360px] text-start transition-shadow duration-500 hover:shadow-[0_20px_60px_-15px_rgba(34,211,238,0.35)] ${t.border}`}
+                  >
+                    <motion.img
+                      layoutId={`project-image-${i}`}
+                      src={project.image}
+                      alt={project.title}
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
+                    <Spotlight />
 
-              <div className="space-y-10">
-                {experiences.map((item, i) => (
-                  <Reveal key={item.company} delay={i * 0.15} className="relative pl-10 md:pl-14">
-                    <span
-                      className={`absolute left-0 top-3 w-4 h-4 rounded-full border-2 border-cyan-400 ${t.dot}`}
-                    >
-                      {item.current && (
-                        <span className="absolute inset-[3px] rounded-full bg-cyan-400 animate-pulse" />
-                      )}
-                    </span>
-
-                    <div
-                      className={`p-8 rounded-3xl border transition-all duration-500 hover:border-cyan-400/50 ${t.card}`}
-                    >
-                      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-5">
-                        <div>
-                          <h3 style={DISPLAY} className="text-2xl font-semibold">
-                            {item.role}
-                          </h3>
-                          <p className={`mt-1 ${t.text60}`}>{item.company}</p>
-                        </div>
-                        <span
-                          style={MONO}
-                          className={`text-xs tracking-wider px-3 py-1.5 rounded-full border self-start ${t.pill}`}
-                        >
-                          {item.year}
-                        </span>
-                      </div>
-                      <p className={`leading-relaxed ${t.text70}`}>{item.description}</p>
+                    <div className="absolute top-5 inset-x-5 flex justify-between items-center text-white">
+                      <span style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace" }} className="text-xs tracking-widest text-white/70">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="w-10 h-10 grid place-items-center rounded-full bg-white/10 backdrop-blur border border-white/20 opacity-0 -translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
+                        <Icon name="arrow" className="w-4 h-4 rtl:-scale-x-100" />
+                      </span>
                     </div>
-                  </Reveal>
+
+                    <div className="absolute bottom-0 inset-x-0 p-7 text-white">
+                      <p style={f.mono} className={`text-[11px] text-cyan-300 mb-2 ${f.isAr ? "text-xs" : "uppercase tracking-[0.2em]"}`}>
+                        {c.projects.types[project.type].category}
+                      </p>
+                      <h3 style={f.display} className="text-2xl font-semibold" dir="ltr">
+                        {project.title}
+                      </h3>
+                      <span className="flex items-center gap-2 mt-4 text-sm text-white/70 opacity-0 translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
+                        {c.projects.view}
+                        <Icon name="arrow" className="w-3.5 h-3.5 rtl:-scale-x-100" />
+                      </span>
+                    </div>
+                  </motion.button>
                 ))}
-              </div>
+              </motion.div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* ============================= SKILLS =========================== */}
-        <section id="skills" className={`scroll-mt-20 px-6 md:px-20 py-28 border-b ${t.border}`}>
-          <div className="max-w-6xl mx-auto">
-            <SectionTitle
-              index="03"
-              label="Skills"
-              title="Technical expertise"
-              intro="Hands-on capability across the full lifecycle — design, installation, testing, commissioning and handover."
-            />
-
-            <motion.div
-              variants={stagger}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.15 }}
-              className="grid sm:grid-cols-2 gap-6"
-            >
-              {skillGroups.map((group) => (
-                <motion.div
-                  key={group.title}
-                  variants={fadeUp}
-                  whileHover={{ y: -4 }}
-                  className={`group p-8 rounded-3xl border transition-colors duration-500 hover:border-cyan-400/50 ${t.card}`}
-                >
-                  <div className="flex items-center gap-4 mb-6">
-                    <span className="w-11 h-11 grid place-items-center rounded-2xl bg-cyan-400/10 text-cyan-400 transition-transform duration-500 group-hover:scale-110">
-                      <Icon name={group.icon} />
-                    </span>
-                    <h3 style={DISPLAY} className="text-xl font-semibold">
-                      {group.title}
-                    </h3>
-                  </div>
-                  <ul className="space-y-3">
-                    {group.items.map((item) => (
-                      <li key={item} className={`flex items-center gap-3 ${t.text70}`}>
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ============================ PROJECTS ========================== */}
-        <section id="projects" className={`scroll-mt-20 px-6 md:px-20 py-28 border-b ${t.border}`}>
-          <div className="max-w-7xl mx-auto">
-            <SectionTitle
-              index="04"
-              label="Projects"
-              title="Completed projects"
-              intro="Recently completed projects delivered as the responsible Project Engineer across electrical and ELV systems."
-            />
-
-            <motion.div
-              variants={stagger}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.1 }}
-              className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
-            >
-              {projects.map((project, i) => (
-                <motion.article
-                  key={project.title}
-                  variants={fadeUp}
-                  whileHover={{ y: -6 }}
-                  className={`group relative overflow-hidden rounded-3xl border h-[360px] transition-shadow duration-500 hover:shadow-[0_20px_60px_-15px_rgba(34,211,238,0.35)] ${t.border}`}
-                >
-                  <img
-                    src={project.image}
-                    alt={project.title}
+          {/* ============================ EXPERTISE ========================= */}
+          <section id="expertise" className={`scroll-mt-20 px-6 md:px-20 py-28 border-b ${t.border}`}>
+            <div className="max-w-7xl mx-auto">
+              <SectionTitle index={num("expertise")} label={c.expertise.label} title={c.expertise.title} intro={c.expertise.intro} t={t} f={f} />
+              <Reveal>
+                <div className={`relative overflow-hidden rounded-[32px] border ${t.border}`}>
+                  <motion.img
+                    src={expertiseImg}
+                    alt={c.expertise.title}
                     loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
+                    initial={{ scale: 1.15 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1.8, ease: EASE }}
+                    className="w-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                </div>
+              </Reveal>
+            </div>
+          </section>
 
-                  <div className="absolute top-5 left-5 right-5 flex justify-between items-center text-white">
-                    <span style={MONO} className="text-xs tracking-widest text-white/70">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="w-10 h-10 grid place-items-center rounded-full bg-white/10 backdrop-blur border border-white/20 opacity-0 -translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
-                      <Icon name="arrow" className="w-4 h-4" />
-                    </span>
+          {/* ============================= CONTACT ========================== */}
+          <section id="contact" className="scroll-mt-20 px-6 md:px-20 py-28">
+            <Reveal className="max-w-6xl mx-auto">
+              <div onMouseMove={trackSpotlight} className={`group relative overflow-hidden rounded-[40px] border px-6 py-14 md:p-16 ${t.card}`}>
+                <Spotlight />
+                <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-cyan-400/20 blur-[120px] pointer-events-none" />
+
+                <div className="relative grid lg:grid-cols-2 gap-12">
+                  <div>
+                    <Label t={t} f={f}>
+                      {num("contact")} / {c.contact.label}
+                    </Label>
+                    <h2 style={f.display} className="text-4xl md:text-5xl font-semibold tracking-tight leading-tight mb-6">
+                      {c.contact.title}{" "}
+                      <span className={`bg-gradient-to-r ${t.gradient} bg-clip-text text-transparent`}>{c.contact.highlight}</span>
+                    </h2>
+                    <p className={`text-lg mb-10 ${t.text70}`}>{c.contact.text}</p>
+
+                    <p className={`text-sm mb-4 ${t.text50}`}>{c.contact.direct}</p>
+                    <div className="flex flex-wrap gap-3">
+                      <a href={`mailto:${EMAIL}`} className={`px-6 py-3 rounded-full border font-medium transition-all duration-300 ${t.ghostBtn}`}>
+                        {c.contact.email}
+                      </a>
+                      <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={`px-6 py-3 rounded-full border font-medium transition-all duration-300 ${t.ghostBtn}`}>
+                        {c.contact.whatsapp}
+                      </a>
+                      <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className={`px-6 py-3 rounded-full border font-medium transition-all duration-300 ${t.ghostBtn}`}>
+                        {c.contact.linkedin}
+                      </a>
+                    </div>
                   </div>
 
-                  <div className="absolute bottom-0 left-0 right-0 p-7 text-white">
-                    <p style={MONO} className="text-[11px] uppercase tracking-[0.2em] text-cyan-300 mb-2">
-                      {project.category}
-                    </p>
-                    <h3 style={DISPLAY} className="text-2xl font-semibold">
-                      {project.title}
-                    </h3>
-                    <span className="block h-px mt-4 w-0 bg-cyan-400 transition-all duration-700 group-hover:w-full" />
-                  </div>
-                </motion.article>
-              ))}
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ============================ EXPERTISE ========================= */}
-        <section id="expertise" className={`scroll-mt-20 px-6 md:px-20 py-28 border-b ${t.border}`}>
-          <div className="max-w-7xl mx-auto">
-            <SectionTitle
-              index="05"
-              label="Engineering Expertise"
-              title="Specialized electrical & ELV systems"
-              intro="Comprehensive expertise across electrical infrastructure, low-current systems, security solutions, and smart building technologies."
-            />
-
-            <Reveal>
-              <div className={`relative overflow-hidden rounded-[32px] border ${t.border}`}>
-                <motion.img
-                  src={expertiseImg}
-                  alt="Electrical and ELV systems expertise"
-                  loading="lazy"
-                  initial={{ scale: 1.15 }}
-                  whileInView={{ scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.8, ease: EASE }}
-                  className="w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ============================= CONTACT ========================== */}
-        <section id="contact" className="scroll-mt-20 px-6 md:px-20 py-28">
-          <Reveal className="max-w-5xl mx-auto">
-            <div className={`relative overflow-hidden rounded-[40px] border px-8 py-20 md:px-16 text-center ${t.card}`}>
-              <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-cyan-400/20 blur-[120px] pointer-events-none" />
-
-              <div className="relative">
-                <Label>06 / Contact</Label>
-                <h2 style={DISPLAY} className="text-4xl md:text-6xl font-semibold tracking-tight leading-tight mb-6">
-                  Let’s build something{" "}
-                  <span className={`bg-gradient-to-r ${t.gradient} bg-clip-text text-transparent`}>exceptional.</span>
-                </h2>
-                <p className={`text-lg max-w-2xl mx-auto mb-12 ${t.text70}`}>
-                  Focused on precision, system integration, and high-performance electrical and ELV infrastructure
-                  projects.
-                </p>
-
-                <div className="flex flex-wrap justify-center gap-4">
-                  <a
-                    href={`mailto:${EMAIL}`}
-                    className={`px-7 py-4 rounded-full font-medium transition-all duration-300 ${t.primaryBtn}`}
-                  >
-                    Email Me
-                  </a>
-                  <a
-                    href={WHATSAPP}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`px-7 py-4 rounded-full border font-medium transition-all duration-300 ${t.ghostBtn}`}
-                  >
-                    WhatsApp
-                  </a>
-                  <a
-                    href={LINKEDIN}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`px-7 py-4 rounded-full border font-medium transition-all duration-300 ${t.ghostBtn}`}
-                  >
-                    LinkedIn
-                  </a>
+                  <ContactForm c={c} t={t} f={f} />
                 </div>
               </div>
-            </div>
-          </Reveal>
-        </section>
+            </Reveal>
+          </section>
 
-        {/* ============================= FOOTER =========================== */}
-        <footer className={`border-t py-10 ${t.border}`}>
-          <div className="max-w-7xl mx-auto px-6 md:px-20 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div className="text-center md:text-left">
-              <p style={DISPLAY} className="font-semibold text-lg">
-                Ali Mohamed Rashad<span className="text-cyan-400">.</span>
-              </p>
-              <p className={`text-sm ${t.text50}`}>Electrical & ELV Engineer · Dubai, UAE</p>
-            </div>
+          {/* ============================= FOOTER =========================== */}
+          <footer className={`border-t py-10 ${t.border}`}>
+            <div className="max-w-7xl mx-auto px-6 md:px-20 flex flex-col md:flex-row justify-between items-center gap-6">
+              <div className="text-center md:text-start">
+                <p style={f.display} className="font-semibold text-lg">
+                  {c.footer.name}
+                  <span className="text-cyan-400">.</span>
+                </p>
+                <p className={`text-sm ${t.text50}`}>{c.footer.role}</p>
+              </div>
 
-            <div className={`flex items-center gap-6 text-sm ${t.text70}`}>
-              <a href={`mailto:${EMAIL}`} className="hover:text-cyan-400 transition">
-                Email
-              </a>
-              <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400 transition">
-                LinkedIn
-              </a>
-              <a href={`tel:${PHONE}`} className="hover:text-cyan-400 transition">
-                Call
-              </a>
-              <a
-                href="#home"
-                aria-label="Back to top"
-                className={`w-10 h-10 grid place-items-center rounded-full border transition hover:border-cyan-400 hover:text-cyan-400 ${t.borderStrong}`}
-              >
-                <Icon name="arrow" className="w-4 h-4 -rotate-45" />
-              </a>
+              <div className={`flex items-center gap-6 text-sm ${t.text70}`}>
+                <a href={`mailto:${EMAIL}`} className="hover:text-cyan-400 transition">
+                  {c.footer.email}
+                </a>
+                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400 transition">
+                  {c.footer.linkedin}
+                </a>
+                <a href={`tel:${PHONE}`} className="hover:text-cyan-400 transition">
+                  {c.footer.call}
+                </a>
+                <a
+                  href="#home"
+                  aria-label="Back to top"
+                  className={`w-10 h-10 grid place-items-center rounded-full border transition hover:border-cyan-400 hover:text-cyan-400 ${t.borderStrong}`}
+                >
+                  <Icon name="arrow" className="w-4 h-4 -rotate-45 rtl:rotate-45 rtl:-scale-x-100" />
+                </a>
+              </div>
             </div>
-          </div>
+            <p className={`text-center text-xs mt-8 ${t.text40}`}>
+              © {new Date().getFullYear()} {c.footer.name}. {c.footer.rights}
+            </p>
+          </footer>
+        </motion.main>
 
-          <p className={`text-center text-xs mt-8 ${t.text40}`}>
-            © {new Date().getFullYear()} Ali Mohamed Rashad. All rights reserved.
-          </p>
-        </footer>
+        <AnimatePresence>
+          {openProject !== null && (
+            <ProjectModal
+              key="project-modal"
+              project={projects[openProject]}
+              index={openProject}
+              c={c}
+              lang={lang}
+              t={t}
+              f={f}
+              onClose={() => setOpenProject(null)}
+            />
+          )}
+        </AnimatePresence>
       </div>
     </MotionConfig>
   );
 }
 
-function ThemeToggle({ darkMode, setDarkMode, t }) {
+/* ---------------------------- Experience timeline ------------------ */
+
+function Timeline({ items, t, f }) {
   return (
-    <button
-      onClick={() => setDarkMode(!darkMode)}
-      aria-label="Toggle light and dark mode"
-      className={`w-10 h-10 grid place-items-center rounded-full border transition hover:border-cyan-400 hover:text-cyan-400 ${t.borderStrong}`}
-    >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={darkMode ? "sun" : "moon"}
-          initial={{ rotate: -90, opacity: 0 }}
-          animate={{ rotate: 0, opacity: 1 }}
-          exit={{ rotate: 90, opacity: 0 }}
-          transition={{ duration: 0.25 }}
-        >
-          <Icon name={darkMode ? "sun" : "moon"} className="w-[18px] h-[18px]" />
-        </motion.span>
-      </AnimatePresence>
-    </button>
+    <div className="relative">
+      <motion.div
+        initial={{ scaleY: 0 }}
+        whileInView={{ scaleY: 1 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 1.4, ease: EASE }}
+        style={{ transformOrigin: "top" }}
+        className="absolute start-[7px] top-3 bottom-3 w-px bg-gradient-to-b from-cyan-400 via-cyan-400/40 to-transparent"
+      />
+      <div className="space-y-10">
+        {items.map((item, i) => (
+          <Reveal key={item.company} delay={i * 0.15} className="relative ps-10 md:ps-14">
+            <span className={`absolute start-0 top-3 w-4 h-4 rounded-full border-2 border-cyan-400 ${t.dot}`}>
+              {item.current && <span className="absolute inset-[3px] rounded-full bg-cyan-400 animate-pulse" />}
+            </span>
+            <div
+              onMouseMove={trackSpotlight}
+              className={`group relative overflow-hidden p-8 rounded-3xl border transition-colors duration-500 hover:border-cyan-400/50 ${t.card}`}
+            >
+              <Spotlight />
+              <div className="relative flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-5">
+                <div>
+                  <h3 style={f.display} className="text-2xl font-semibold">
+                    {item.role}
+                  </h3>
+                  <p className={`mt-1 ${t.text60}`}>{item.company}</p>
+                </div>
+                <span style={f.mono} className={`text-xs tracking-wider px-3 py-1.5 rounded-full border self-start whitespace-nowrap ${t.pill}`}>
+                  {item.year}
+                </span>
+              </div>
+              <p className={`relative leading-relaxed ${t.text70}`}>{item.description}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
   );
 }
