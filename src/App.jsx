@@ -105,7 +105,7 @@ const projects = [
 
 const EMAIL = "itsraashad@gmail.com";
 const PHONE = "+971505023439";
-const WHATSAPP = "https://wa.me/971505023439";
+const WHATSAPP = "https://wa.me/971509438917";
 const LINKEDIN = "https://www.linkedin.com/in/itsraashad";
 
 /* ------------------------------------------------------------------ */
