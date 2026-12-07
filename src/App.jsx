@@ -78,7 +78,7 @@ const skillGroups = [
 
 const experiences = [
   {
-    role: "Electrical & Low Current Engineer",
+    role: "Electrical & ELV Engineer",
     company: "Dove Contracting LLC",
     year: "2023 — Present",
     current: true,
