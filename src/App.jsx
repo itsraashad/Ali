@@ -254,6 +254,8 @@ export default function ModernCVWebsite() {
         page: "bg-[#05070a] text-white",
         dot: "bg-[#05070a]",
         nav: "bg-[#05070a]/75 border-white/10",
+        navTop: "bg-[#05070a]/40 md:bg-transparent",
+        navText: "text-white",
         text70: "text-white/70",
         text60: "text-white/60",
         text50: "text-white/50",
@@ -272,6 +274,8 @@ export default function ModernCVWebsite() {
         page: "bg-[#f7f9fb] text-slate-900",
         dot: "bg-[#f7f9fb]",
         nav: "bg-[#f7f9fb]/80 border-black/10",
+        navTop: "bg-[#f7f9fb]/50 md:bg-transparent",
+        navText: "text-slate-900",
         text70: "text-slate-700",
         text60: "text-slate-600",
         text50: "text-slate-500",
@@ -319,8 +323,11 @@ export default function ModernCVWebsite() {
           initial={{ y: -80 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.8, ease: EASE }}
-          className={`fixed top-0 inset-x-0 z-50 border-b transition-all duration-500 ${
-            scrolled || menuOpen ? `backdrop-blur-xl ${t.nav}` : "border-transparent"
+          style={{ transform: "translateZ(0)" }}
+          className={`fixed top-0 inset-x-0 z-[100] isolate border-b ${t.navText} transition-all duration-500 ${
+            scrolled || menuOpen
+              ? `backdrop-blur-xl ${t.nav}`
+              : `backdrop-blur-md md:backdrop-blur-0 border-transparent ${t.navTop}`
           }`}
         >
           <div
@@ -394,7 +401,7 @@ export default function ModernCVWebsite() {
 
         {/* ============================= HERO ============================= */}
         <section id="home" className="relative min-h-screen flex items-center px-6 md:px-20 pt-32 pb-24">
-          <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
             {/* Blueprint grid */}
             <div
               className="absolute inset-0"
