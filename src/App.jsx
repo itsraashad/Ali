@@ -37,7 +37,7 @@ const navLinks = [
 const stats = [
   { value: 4, suffix: "+", label: "Years of experience" },
   { value: 6, suffix: "", label: "Major projects delivered" },
-  { value: 3, suffix: "", label: "Authority certifications — DM · DEWA · SIRA" },
+  { value: 2, suffix: "", label: "Authority certifications — DM/DEWA · SIRA" },
 ];
 
 const aboutParagraphs = [
