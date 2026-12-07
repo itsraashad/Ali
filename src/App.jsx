@@ -217,11 +217,21 @@ export default function ModernCVWebsite() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("home");
+  const [isDesktop, setIsDesktop] = useState(false);
 
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   const heroY = useTransform(scrollY, [0, 600], [0, 120]);
   const heroOpacity = useTransform(scrollY, [0, 500], [1, 0.15]);
+
+  // Parallax/fade on the hero only on large screens (on phones the photo is below the text)
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   // Smooth scrolling for the nav links
   useEffect(() => {
@@ -432,7 +442,7 @@ export default function ModernCVWebsite() {
           </div>
 
           <motion.div
-            style={{ y: heroY, opacity: heroOpacity }}
+            style={isDesktop ? { y: heroY, opacity: heroOpacity } : undefined}
             className="relative z-10 max-w-7xl mx-auto w-full grid lg:grid-cols-[1.2fr_1fr] gap-16 items-center"
           >
             <motion.div variants={stagger} initial="hidden" animate="show">
