@@ -36,7 +36,7 @@ const LINKEDIN = "https://www.linkedin.com/in/itsraashad";
 // IMPORTANT: the first time someone sends a message, FormSubmit emails you an "Activate Form" link.
 // Click it once, and from then on every message arrives in your inbox.
 // (Optional) If you prefer Web3Forms, paste your Access Key here and it will be used instead.
-const WEB3FORMS_KEY = "";
+const WEB3FORMS_KEY = "66874603-599c-4bba-85d8-a890fbcc9038";
 
 // CERTIFICATES (PDF files in src/assets)
 const certificateFiles = {
@@ -806,6 +806,7 @@ function InfoItem({ label, value, t }) {
 
 function ContactForm({ c, t, f }) {
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [detail, setDetail] = useState("");
   const form = c.contact.form;
 
   async function handleSubmit(e) {
@@ -831,12 +832,15 @@ function ContactForm({ c, t, f }) {
       const json = await res.json();
       if (String(json.success) === "true") {
         setStatus("success");
+        setDetail("");
         e.target.reset();
       } else {
         setStatus("error");
+        setDetail(json.message || "");
       }
-    } catch {
+    } catch (err) {
       setStatus("error");
+      setDetail(err?.message || "");
     }
   }
 
@@ -868,6 +872,7 @@ function ContactForm({ c, t, f }) {
             className={`text-sm ${status === "success" ? "text-emerald-400" : "text-red-400"}`}
           >
             {status === "success" ? form.success : form.error}
+            {status === "error" && detail && <span className="block mt-1 text-xs opacity-80" dir="ltr">({detail})</span>}
           </motion.p>
         )}
       </AnimatePresence>
