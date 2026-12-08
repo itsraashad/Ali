@@ -376,7 +376,7 @@ export default function Tools() {
   })();
 
   return (
-    <div dir={c.dir} style={{ fontFamily: font }} className="min-h-screen bg-[#05070a] text-white print:bg-white print:text-black">
+    <div dir={c.dir} style={{ fontFamily: font, WebkitPrintColorAdjust: "exact", printColorAdjust: "exact" }} className="min-h-screen bg-[#05070a] text-white print:bg-white print:text-black">
       {/* Top bar */}
       <header className="print:hidden sticky top-0 z-50 border-b border-white/10 bg-[#05070a]/80 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto px-5 md:px-8 py-4 flex items-center justify-between">
