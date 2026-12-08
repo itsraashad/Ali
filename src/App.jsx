@@ -71,6 +71,7 @@ const T = {
     switchTo: "عربي",
     logo: "Ali's Portfolio",
     nav: { home: "Home", about: "About", experience: "Experience", skills: "Skills", projects: "Projects", contact: "Contact" },
+    tools: "Tools",
     hero: {
       based: "Based in Dubai, UAE",
       hi: "Hi, I'm",
@@ -250,6 +251,7 @@ const T = {
     switchTo: "EN",
     logo: "ملف علي المهني",
     nav: { home: "الرئيسية", about: "نبذة", experience: "الخبرات", skills: "المهارات", projects: "المشاريع", contact: "تواصل" },
+    tools: "الأدوات",
     hero: {
       based: "مقيم في دبي، الإمارات",
       hi: "مرحباً، أنا",
@@ -1085,6 +1087,13 @@ export default function ModernCVWebsite() {
                   )}
                 </a>
               ))}
+              <a
+                href="/tools"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-cyan-400/40 text-cyan-300 hover:bg-cyan-400/10 transition"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                {c.tools}
+              </a>
               <div className="flex items-center gap-2">
                 <LanguageToggle lang={lang} setLang={setLang} c={c} t={t} />
                 <ThemeToggle darkMode={darkMode} setDarkMode={setDarkMode} t={t} />
@@ -1125,6 +1134,9 @@ export default function ModernCVWebsite() {
                       {c.nav[id]}
                     </a>
                   ))}
+                  <a href="/tools" style={f.display} className="text-2xl text-cyan-400">
+                    {c.tools} →
+                  </a>
                 </div>
               </motion.div>
             )}
