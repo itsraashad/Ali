@@ -86,7 +86,7 @@ const T = {
   en: {
     dir: "ltr",
     switchTo: "عربي",
-    back: "alirashad.com",
+    back: "All tools",
     label: "Engineering Tools",
     title: "Cable tray & ladder sizing calculator",
     intro: "Pick the cables running in the tray. The calculator applies the DEWA Regulations (2017, Appendix 12) and finds the smallest standard tray that complies.",
@@ -161,7 +161,7 @@ const T = {
   ar: {
     dir: "rtl",
     switchTo: "EN",
-    back: "alirashad.com",
+    back: "كل الأدوات",
     label: "أدوات هندسية",
     title: "حاسبة مقاس حوامل وسلالم الكابلات",
     intro: "اختر الكابلات الموجودة في الحامل. تطبّق الأداة لوائح ديوا (2017، الملحق 12) وتحدد أصغر مقاس قياسي مطابق.",
@@ -380,11 +380,11 @@ export default function Tools() {
       {/* Top bar */}
       <header className="print:hidden sticky top-0 z-50 border-b border-white/10 bg-[#05070a]/80 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto px-5 md:px-8 py-4 flex items-center justify-between">
-          <a href="/" className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-cyan-400 transition">
+          <a href="/tools" className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-cyan-400 transition">
             <svg viewBox="0 0 24 24" className="w-4 h-4 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5M12 19l-7-7 7-7" />
             </svg>
-            <span dir="ltr">{c.back}</span>
+            <span>{c.back}</span>
           </a>
           <button
             onClick={() => setLang(lang === "en" ? "ar" : "en")}
