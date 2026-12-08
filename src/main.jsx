@@ -5,14 +5,28 @@ import App from "./App.jsx";
 import ToolsHome from "./ToolsHome.jsx";
 import Tools from "./Tools.jsx";
 import Conduit from "./Conduit.jsx";
+import { CableSizeTool, EarthingTool, RcdTool, PowerFactorTool, LoadScheduleTool, SupportsTool, TrunkingTool } from "./ElectricalTools.jsx";
+import { CctvStorageTool, PoeBudgetTool, UpsTool } from "./ElvTools.jsx";
 
-// Simple page routing by address
+// Page routing by address
+const ROUTES = {
+  "/tools": ToolsHome,
+  "/tools/cable-tray": Tools,
+  "/tools/conduit": Conduit,
+  "/tools/cable-size": CableSizeTool,
+  "/tools/earthing": EarthingTool,
+  "/tools/rcd": RcdTool,
+  "/tools/power-factor": PowerFactorTool,
+  "/tools/load-schedule": LoadScheduleTool,
+  "/tools/supports": SupportsTool,
+  "/tools/trunking": TrunkingTool,
+  "/tools/cctv-storage": CctvStorageTool,
+  "/tools/poe": PoeBudgetTool,
+  "/tools/ups": UpsTool,
+};
+
 const path = window.location.pathname.replace(/\/+$/, "") || "/";
-
-let Page = App;
-if (path === "/tools") Page = ToolsHome;
-else if (path === "/tools/cable-tray") Page = Tools;
-else if (path === "/tools/conduit") Page = Conduit;
+const Page = ROUTES[path] || App;
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
