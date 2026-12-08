@@ -122,7 +122,7 @@ const T = {
 
 const fmt = (n, d = 0) => Number(n).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
 let nextId = 1;
-const newRow = (size = 2.5, qty = 6) => ({ id: nextId++, size, qty });
+const newRow = (size = 2.5, qty = "") => ({ id: nextId++, size, qty });
 
 function safeLocal() {
   try {
@@ -267,7 +267,7 @@ export default function Conduit() {
                         </select>
                       </Field>
                       <Field label={c.qty} small>
-                        <input type="number" min="1" inputMode="numeric" className={input} value={r.qty} onChange={(e) => updateRow(r.id, { qty: e.target.value })} dir="ltr" />
+                        <input type="number" min="1" inputMode="numeric" className={input} value={r.qty} placeholder="0" onChange={(e) => updateRow(r.id, { qty: e.target.value })} dir="ltr" />
                       </Field>
                       <button
                         onClick={() => setRows((rs) => rs.filter((x) => x.id !== r.id))}
@@ -281,7 +281,7 @@ export default function Conduit() {
                 </AnimatePresence>
                 <div className="flex flex-wrap gap-3 pt-2">
                   <button
-                    onClick={() => setRows((rs) => [...rs, newRow(4, 3)])}
+                    onClick={() => setRows((rs) => [...rs, newRow()])}
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-cyan-400/40 text-cyan-300 hover:bg-cyan-400/10 transition"
                   >
                     <span className="text-lg leading-none">+</span> {c.add}
