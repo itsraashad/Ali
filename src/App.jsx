@@ -80,7 +80,7 @@ const T = {
         "ELV Systems Specialist",
         "Electrical & ELV Project Engineer",
       ],
-      text: "Delivering electrical and low-current systems — from power distribution to CCTV, access control and structured cabling — across high-end residential and infrastructure projects.",
+      text: "I'm Ali Mohamed Rashad, an Electrical & ELV Engineer in Dubai, delivering electrical and low-current systems — from power distribution to CCTV, access control and structured cabling — across high-end residential and infrastructure projects.",
       cv: "Download CV",
       contact: "Get in touch",
       photoName: "Ali Mohamed Rashad",
@@ -257,10 +257,10 @@ const T = {
       typing: [
         "مهندس كهرباء معتمد من DM/DEWA",
         "مهندس أنظمة أمنية معتمد من SIRA",
+        "مهندس كهرباء وتيار منخفض",
         "متخصص في أنظمة التيار المنخفض ELV",
-        "مهندس مشاريع كهرباء و ELV",
       ],
-      text: "أنفّذ أنظمة الكهرباء والتيار المنخفض — من توزيع الطاقة إلى كاميرات المراقبة والتحكم في الدخول والكابلات الهيكلية — في المشاريع السكنية الفاخرة ومشاريع البنية التحتية.",
+      text: "أنا علي محمد رشاد، مهندس كهرباء وتيار منخفض في دبي، أنفّذ أنظمة الكهرباء والتيار المنخفض — من توزيع الطاقة إلى كاميرات المراقبة والتحكم في الدخول والكابلات الهيكلية — في المشاريع السكنية الفاخرة ومشاريع البنية التحتية.",
       cv: "تحميل السيرة الذاتية",
       contact: "تواصل معي",
       photoName: "علي محمد رشاد",
@@ -422,6 +422,19 @@ const T = {
       rights: "جميع الحقوق محفوظة.",
       name: "علي محمد رشاد",
     },
+  },
+};
+
+const SEO = {
+  en: {
+    title: "Ali Mohamed Rashad | Electrical & ELV Engineer in Dubai",
+    description:
+      "Ali Mohamed Rashad (Ali Rashad) — DM/DEWA-certified Electrical Engineer and SIRA-certified Security Systems Engineer in Dubai. Electrical & ELV engineering: power distribution, CCTV, access control and structured cabling.",
+  },
+  ar: {
+    title: "علي محمد رشاد | مهندس كهرباء وتيار منخفض في دبي",
+    description:
+      "علي محمد رشاد (علي رشاد) — مهندس كهرباء معتمد من بلدية دبي وهيئة كهرباء ومياه دبي، ومهندس أنظمة أمنية معتمد من SIRA في دبي. مهندس كهرباء وتيار منخفض: توزيع الطاقة، كاميرات المراقبة، التحكم في الدخول والكابلات الهيكلية.",
   },
 };
 
@@ -924,6 +937,8 @@ function LanguageToggle({ lang, setLang, c, t }) {
 export default function ModernCVWebsite() {
   const [darkMode, setDarkMode] = useState(true);
   const [lang, setLang] = useState(() => {
+    // alirashad.com/ar always opens in Arabic (so Google can index the Arabic page)
+    if (window.location.pathname.startsWith("/ar")) return "ar";
     const saved = safeStorage("localStorage")?.getItem("lang");
     return saved === "ar" ? "ar" : "en";
   });
@@ -957,6 +972,23 @@ export default function ModernCVWebsite() {
     document.documentElement.lang = lang;
     document.documentElement.dir = c.dir;
     safeStorage("localStorage")?.setItem("lang", lang);
+
+    // Separate address, title, description and canonical link for each language
+    const path = lang === "ar" ? "/ar" : "/";
+    if (window.location.pathname !== path) window.history.replaceState(null, "", path + window.location.hash);
+    document.title = SEO[lang].title;
+    const setMeta = (sel, attr, val) => {
+      let el = document.head.querySelector(sel);
+      if (!el) {
+        el = document.createElement(sel.startsWith("link") ? "link" : "meta");
+        if (sel.startsWith("link")) el.rel = "canonical";
+        else el.name = "description";
+        document.head.appendChild(el);
+      }
+      el.setAttribute(attr, val);
+    };
+    setMeta('meta[name="description"]', "content", SEO[lang].description);
+    setMeta('link[rel="canonical"]', "href", `https://www.alirashad.com${path}`);
   }, [lang, c.dir]);
 
   // Hero parallax only on large screens
