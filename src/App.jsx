@@ -19,6 +19,7 @@ import westwoodMainImg from "./assets/westwood.png";
 import westwoodGrandeImg from "./assets/westwood-grande-by-imtiaz_mX7N7_xl.jpg";
 import myCV from "./assets/Ali_Mohamed_Rashad_Resume.pdf";
 import dmDewaCertificate from "./assets/dm-dewa-certificate.pdf";
+import siraCertificate from "./assets/sira-certificate.pdf";
 import profilePic from "./assets/Rashad_Photo.JPG";
 
 /* ================================================================== */
@@ -38,12 +39,9 @@ const LINKEDIN = "https://www.linkedin.com/in/itsraashad";
 const WEB3FORMS_KEY = "";
 
 // CERTIFICATES (PDF files in src/assets)
-// To add SIRA: put sira-certificate.pdf in src/assets, add this line at the top with the other imports:
-//   import siraCertificate from "./assets/sira-certificate.pdf";
-// then change  sira: null  to  sira: siraCertificate
 const certificateFiles = {
   dmDewa: dmDewaCertificate,
-  sira: null,
+  sira: siraCertificate,
 };
 
 // PROJECTS — details shown in the pop-up. Check the developer and scope, and add real numbers in "facts".
@@ -142,9 +140,9 @@ const T = {
           key: "sira",
           name: "SIRA",
           title: "Security Systems Engineer",
-          detail: "Security systems design & installation",
-          issuer: "Security Industry Regulatory Agency · Dubai",
-          year: "",
+          detail: "Security Professionals Training · Aman Security Training",
+          issuer: "Security Industry Regulatory Agency · Dubai · City & Guilds accredited",
+          year: "April 2026",
         },
       ],
     },
@@ -322,9 +320,9 @@ const T = {
           key: "sira",
           name: "SIRA",
           title: "مهندس أنظمة أمنية",
-          detail: "تصميم وتركيب الأنظمة الأمنية",
-          issuer: "مؤسسة تنظيم الصناعة الأمنية · دبي",
-          year: "",
+          detail: "دورة تدريب المهنيين الأمنيين · أمان للتدريب الأمني",
+          issuer: "مؤسسة تنظيم الصناعة الأمنية · دبي · معتمدة من City & Guilds",
+          year: "أبريل 2026",
         },
       ],
     },
